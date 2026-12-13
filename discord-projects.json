@@ -10,17 +10,79 @@
       "id": "looping",
       "title": "Random dropout in looped LMs",
       "summary": "Discuss experiments on reusing model layers, compare results, and share independent reproductions.",
-      "tag_ids": ["1580421271282253934"],
+      "tag_ids": [
+        "1580421271282253934"
+      ],
       "applications_open": true,
-      "thread_id": "1580435051345223741"
+      "thread_id": "1580435051345223741",
+      "status": "Ongoing"
     },
     {
       "id": "single-head",
       "title": "Single-head attention with token embeddings as values",
       "summary": "Discuss the attention simplification experiments and share independent reproductions.",
-      "tag_ids": ["1580421271282253934"],
+      "tag_ids": [
+        "1580421271282253934"
+      ],
       "applications_open": true,
-      "thread_id": "1580434963575218176"
+      "thread_id": "1580434963575218176",
+      "status": "Ongoing"
+    },
+    {
+      "id": "value-table",
+      "title": "Bank of Values",
+      "summary": "What did you try? Share questions, reproduction results or a finding that surprised you.",
+      "status": "Published",
+      "thread_id": "1581747812159328267"
+    },
+    {
+      "id": "entity-copying",
+      "title": "Entity Copying",
+      "summary": "Which layers recover a name from the prompt?\n\nWhat did you try? Share questions, reproduction results or a finding that surprised you.",
+      "status": "Published",
+      "thread_id": "1581747815866957999"
+    },
+    {
+      "id": "attention-sinks",
+      "title": "The Remaining Mysteries of Attention Sinks",
+      "summary": "How does Qwen3-8B pick out the first token and give it so much attention?\n\nWhat did you try? Share questions, reproduction results or a finding that surprised you.",
+      "status": "Published",
+      "thread_id": "1581747817867776033"
+    },
+    {
+      "id": "trait-basis",
+      "title": "TraitBasis",
+      "summary": "Can a user simulator express impatience, skepticism, confusion or incoherence while pursuing the same task?\n\nWhat did you try? Share questions, reproduction results or a finding that surprised you.",
+      "status": "Published",
+      "thread_id": "1581747820208328774"
+    },
+    {
+      "id": "yc-bench",
+      "title": "YC-Bench",
+      "summary": "What did you try? Share questions, reproduction results or a finding that surprised you.",
+      "status": "Published",
+      "thread_id": "1581747821818814635"
+    },
+    {
+      "id": "vlm-formalizer",
+      "title": "VLM-as-Formalizer",
+      "summary": "What did you try? Share questions, reproduction results or a finding that surprised you.",
+      "status": "Published",
+      "thread_id": "1581747824150712453"
+    },
+    {
+      "id": "turnaboutllm",
+      "title": "TurnaboutLLM",
+      "summary": "What did you try? Share questions, reproduction results or a finding that surprised you.",
+      "status": "Published",
+      "thread_id": "1581747827036524755"
+    },
+    {
+      "id": "commonsense-t2i",
+      "title": "Commonsense-T2I Challenge",
+      "summary": "What did you try? Share questions, reproduction results or a finding that surprised you.",
+      "status": "Published",
+      "thread_id": "1581747829179682987"
     }
   ]
 }
