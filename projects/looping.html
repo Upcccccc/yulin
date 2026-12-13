@@ -3,98 +3,164 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Random dropout in looped LMs — Yulin 玉林</title>
+  <title>Random Dropout in Looped LMs — Yulin 玉林</title>
   <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../homepage.css">
+  <link rel="stylesheet" href="../homepage.css?v=2">
+  <link rel="stylesheet" href="../catalog.css?v=8">
   <link rel="stylesheet" href="./detail.css">
-  <script src="../project-rows.js" defer></script>
-  <link rel="stylesheet" href="../project-discussion.css?v=5">
-  <script src="../project-discussion.js?v=5" defer></script>
+  <script src="./timeline.js" defer></script>
+  <script src="../submit-project.js?v=8" defer></script>
+<link rel="stylesheet" href="../footer.css">
+  <script src="../catalog.js" defer></script>
+<link rel="stylesheet" href="../project-discussion.css?v=14">
+  <script src="../project-discussion.js?v=14" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead frame">
-    <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="34" height="34" alt="">Yulin</a>
-    <nav aria-label="Main navigation"><a href="../contributors.html"><img src="../assets/person.svg" width="16" height="16" alt=""> <span>Contributors</span></a><a href="https://discord.gg/5Fk3XsjWY"><img src="../assets/discord.svg" width="16" height="16" alt=""> <span>Discord</span></a></nav>
-  </header>
-  <main id="main" class="project-sheet">
-    <article>
-      <h1>Random dropout in looped LMs</h1>
-      <div class="resource-links">
-        <button class="resource paper" type="button" disabled title="Paper link unavailable"><svg aria-hidden="true"><use href="./icons.svg#paper"/></svg>Paper unavailable</button>
-        <a class="resource code" href="https://github.com/RiddleHe/nanochat/tree/reasearch-looping"><svg aria-hidden="true"><use href="./icons.svg#code"/></svg>Code</a>
-        <a class="resource" href="https://discord.com/channels/1580085187927216190/1580435051345223741" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./icons.svg#icon-collab"/></svg>Collab</a>
+  <a class="skip" href="#main">Skip to project</a>
+  <header class="catalog-header">
+    <div class="catalog-bar">
+      <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../team.html">Team</a>
+        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="submit-project" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
+      </nav>
+    </div>
+    <form id="project-search" class="catalog-search" action="../" method="get" role="search" aria-label="Filter projects" autocomplete="off">
+      <div class="filter-field">
+        <label for="method">Method</label>
+        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
+        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
       </div>
-      <table class="project-facts" aria-label="Project details">
-        <tbody>
-          <tr>
-            <th scope="row">Authors</th>
-            <td>
-              <ul class="authors">
-                <li>Yuchen Liu<a class="profile" href="https://x.com/YuchenL52766559" aria-label="Yuchen Liu on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
-                <li>Muyu He<a class="profile" href="https://x.com/HeMuyu0327" aria-label="Muyu He on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
-                <li>Xinming Li<a class="profile" href="https://x.com/Xinming01122" aria-label="Xinming Li on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
-              </ul>
-            </td>
-          </tr>
-          <tr><th scope="row">Status</th><td><span class="project-status ongoing">Ongoing</span></td></tr>
-          <tr><th scope="row">Launch date</th><td><time datetime="2027-01-22">January 22, 2027</time></td></tr>
-        </tbody>
-      </table>
-      <section class="project-section abstract">
-        <h2>Abstract</h2>
-        <p>A looped language model runs the same layers several times for each token. We tested whether it could learn more at a fixed compute budget by skipping half the middle layers at random during the first 40% of training, then restoring them. In one run, this lowered validation loss, though the cheaper updates also let the model see about 15% more tokens.</p>
-      </section>
-      <section class="project-section collection" aria-labelledby="findings">
-        <div class="collection-header">
-          <h2 id="findings">Findings</h2>
-          <div class="row-controls" hidden>
-            <button type="button" data-step="-1" aria-label="Previous finding" aria-controls="findings-row">←</button>
-            <button type="button" data-step="1" aria-label="Next finding" aria-controls="findings-row">→</button>
+      <div class="filter-field">
+        <label for="status">Status</label>
+        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
+        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
+      </div>
+      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
+      <button class="search-button" type="submit" aria-label="Search Projects"><img src="../assets/search.svg" alt="" width="19" height="19"></button>
+    </form>
+  </header>
+  <main id="main" class="project-page">
+    <header class="project-heading">
+      <a class="back-to-projects" href="../#architecture"><span aria-hidden="true">←</span> Back to Projects</a>
+      <div class="project-title-line">
+        <h1>Random Dropout in Looped LMs</h1>
+        <span class="project-meta"><span class="type-tag">Architecture</span><span class="status-tag ongoing">Ongoing</span></span>
+      </div>
+    </header>
+    <section class="collaboration-needs" aria-labelledby="needs-heading">
+      <h2 id="needs-heading">Collaboration needs</h2>
+      <p>We need at least four H100 GPUs to compare early dropout with dropout throughout training at matched compute.</p>
+    </section>
+    <div class="project-layout">
+      <article class="project-story">
+        <table class="highlights"><caption>Project highlights</caption>
+          <tbody>
+            <tr><th scope="row">Architecture</th><td>The same transformer stack runs four times per token.</td></tr>
+            <tr><th scope="row">Training schedule</th><td>Drop half the middle layers during the first 40% of training.</td></tr>
+            <tr><th scope="row">Evaluation</th><td>All layers run at evaluation time.</td></tr>
+            <tr><th scope="row">Result</th><td>At matched compute, early dropout lowered validation loss from 0.7760 to 0.7689 bits per byte in one run.</td></tr>
+          </tbody>
+        </table>
+        <section class="research-thread" aria-labelledby="timeline">
+          <div class="journey-head"><h2 id="timeline">Project details</h2><button type="button" data-expand-all hidden>Expand all</button></div>
+          <ol>
+          <li>
+            <details open>
+              <summary><span class="step-title">Early dropout lowered validation loss</span></summary>
+              <div class="step-body">
+                <p>At the same training compute, loss fell from 0.7760 to 0.7689 bits per byte (BPB). Both models used all layers at evaluation. Cheaper updates let the dropout model train on about 15% more tokens.</p>
+                <figure class="timeline-figure"><img src="../assets/looping-comparison.png" loading="lazy" alt="Audited comparison of full looping, random regional selection and learned regional selection, with training progress and final validation BPB."></figure>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="step-title">Random pairs beat learned pairs</span></summary>
+              <div class="step-body">
+                <p>With the same two-of-four rule in each group of middle layers, learning which pair to keep reached 0.7697 BPB. Drawing pairs at random reached 0.7689 in the paired run.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="step-title">Per-token selection raised loss</span></summary>
+              <div class="step-body">
+                <p>Choosing 12 layers per token reached 0.7812 BPB, or 0.7822 with a penalty for uneven use. This implementation still computed every layer before masking.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="step-title">Next step</span></summary>
+              <div class="step-body">
+                <p>Compare dropping layers during the first 40% of training with dropping them throughout. Evaluate both runs with all layers active. Then test whether sampling eight of the sixteen middle layers freely works as well as keeping two in each group of four.</p>
+              </div>
+            </details>
+          </li>
+          </ol>
+          <!-- team-discussion -->
+          <aside class="team-note">
+            <h3><svg aria-hidden="true"><use href="./icons.svg#lock"/></svg>Continue with the team</h3>
+            <p>Discuss unpublished work with the team on Discord after approval.</p>
+            <div class="team-note-actions">
+              <button type="button" data-apply data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion">Apply to join</button>
+            </div>
+          </aside>
+        </section>
+        <footer class="project-credits">
+          <h2 id="authors">Authors</h2>
+          <ul class="authors">
+<li>Yuchen Liu<a aria-label="Yuchen Liu on X" class="profile" href="https://x.com/YuchenL52766559"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
+<li>Muyu He<a aria-label="Muyu He on X" class="profile" href="https://x.com/HeMuyu0327"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
+<li>Xinming Li<a aria-label="Xinming Li on X" class="profile" href="https://x.com/Xinming01122"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
+</ul>
+          <div class="paper-links">
+          <button class="resource paper" disabled="" title="Paper link unavailable" type="button"><svg aria-hidden="true"><use href="./icons.svg#paper"></use></svg>Paper Unavailable</button>
+<a class="resource code" target="_blank" rel="noopener noreferrer" href="https://github.com/RiddleHe/nanochat/tree/reasearch-looping"><svg aria-hidden="true"><use href="./icons.svg#code"></use></svg>Code</a>
           </div>
-        </div>
-        <div class="project-row findings-row" id="findings-row" tabindex="0" role="region" aria-labelledby="findings">
-          <figure class="finding">
-            <a class="finding-plot" href="../assets/looping-comparison.png"><img loading="lazy" src="../assets/looping-comparison.png" alt="Audited comparison of full looping, random regional selection and learned regional selection, with training progress and final validation BPB."></a>
-            <figcaption><strong>Early dropout lowered validation loss.</strong> At the same training compute, loss fell from 0.7760 to 0.7689 bits per byte (BPB). Both models used all layers at evaluation.</figcaption>
-          </figure>
-          <div class="finding finding-text">
-            <p><strong>Random pairs edged out learned pairs.</strong> With the same two-of-four rule in each group of middle layers, learning which pair to keep reached 0.7697 BPB. Drawing pairs at random reached 0.7689 in the paired run.</p>
-          </div>
-          <div class="finding finding-text">
-            <p><strong>Per-token selection raised loss.</strong> Choosing 12 layers per token reached 0.7812 BPB, or 0.7822 with a penalty for uneven use. This implementation still computed every layer before masking.</p>
-          </div>
-        </div>
-      </section>
-      <section class="project-section">
-        <h2>Blocker</h2>
-        <p>We need at least four H100 GPUs to run the dropout schedules at matched training compute.</p>
-      </section>
-      <section class="project-section">
-        <h2>Next step</h2>
-        <p>Compare dropping layers during the first 40% of training with dropping them throughout. Evaluate both runs with all layers active. Then test whether sampling eight of the sixteen middle layers freely works as well as keeping two in each group of four.</p>
-      </section>
-    </article>
+        </footer>
+      </article>
+      <aside class="project-actions" aria-label="Project actions">
+        <button type="button" class="offer-collab" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion">Apply to join</button>
+        <a class="join-discussion" href="https://discord.com/channels/1580085187927216190/1580435051345223741" target="_blank" rel="noopener noreferrer">Join Discussion ↗</a>
+      </aside>
+    </div>
   </main>
+  <footer class="site-footer">
+    <span>2026 Yulin</span>
+    <svg role="img" aria-label="X" width="16" height="16"><use href="./icons.svg#x"></use></svg>
+  </footer>
 <!-- project-discussion:start -->
   <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title" data-project="looping" data-application-api="https://yulin-collab.yql6113.workers.dev">
-    <header><div><p class="collab-eyebrow">YULIN COMMUNITY</p><h2 id="discussion-title">Collaborate</h2><p class="collab-project-name">Random dropout in looped LMs</p></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
+    <header><div><p class="collab-eyebrow">YULIN</p><h2 id="discussion-title">Collaborate</h2><p class="collab-project-name">Random dropout in looped LMs</p></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
     <div class="collab-tabs" role="tablist" aria-label="Collaboration options"><button type="button" role="tab" id="looping-discussion-tab" aria-controls="looping-discussion-panel" aria-selected="true" data-collab-tab="discussion">Discussion</button><button type="button" role="tab" id="looping-apply-tab" aria-controls="looping-apply-panel" aria-selected="false" tabindex="-1" data-collab-tab="apply">Apply to join</button></div>
-    <section class="collab-discussion" role="tabpanel" id="looping-discussion-panel" aria-labelledby="looping-discussion-tab" data-collab-panel="discussion"><div><span class="collab-badge">OPEN DISCUSSION</span><h3>Explore the idea together.</h3><p>Ask questions and share ideas with the community. No team application needed.</p></div><a href="https://discord.com/channels/1580085187927216190/1580435051345223741" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a></section>
-    <section class="collab-application" role="tabpanel" id="looping-apply-panel" aria-labelledby="looping-apply-tab" data-collab-panel="apply" hidden><h3>Join the project team</h3><p class="collab-description">Owner approval · Private workspace</p>
-      <p data-application-message role="status">Connect Discord to send a short introduction to the project owner.</p>
+    <section class="collab-discussion" role="tabpanel" id="looping-discussion-panel" aria-labelledby="looping-discussion-tab" data-collab-panel="discussion">
+      <p>Ask questions and share ideas in the project’s Discord thread.</p>
+      <a href="https://discord.com/channels/1580085187927216190/1580435051345223741" target="_blank" rel="noopener noreferrer">Join Discussion ↗</a>
+    </section>
+    <section class="collab-application" role="tabpanel" id="looping-apply-panel" aria-labelledby="looping-apply-tab" data-collab-panel="apply" hidden>
+      <p data-application-message role="status">Connect Discord first to submit</p>
+      <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a> first.</small>
       <button type="button" class="collab-login" data-application-login >Connect Discord</button>
-      <button type="button" class="collab-preview-toggle" data-form-preview aria-expanded="false" aria-controls="looping-preview" hidden>View form preview <span aria-hidden="true">↓</span></button>
-      <form id="looping-preview" data-application-form ><fieldset ><legend class="collab-preview-label">Your introduction</legend>
-        <label for="looping-contribution">What would you like to contribute?</label><textarea id="looping-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
-        <label for="looping-experience">Relevant experience or links <span>(optional)</span></label><textarea id="looping-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
-        <label for="looping-availability">Time or resources you can offer</label><input id="looping-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
-        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
-        <button type="submit" class="collab-submit" disabled>Connect Discord first</button>
-      </fieldset></form>
+      <form data-application-form>
+        <fieldset >
+          <label for="looping-contribution">What would you like to contribute?</label>
+          <textarea id="looping-contribution" name="contribution" placeholder="An experiment to reproduce, code to improve, or compute to share…" maxlength="800" required></textarea>
+          <label for="looping-availability">Time or resources you can offer</label>
+          <input id="looping-availability" name="availability" placeholder="For example, 4 hours a week" maxlength="160" required>
+          <label for="looping-experience">Relevant experience or links (optional)</label>
+          <textarea id="looping-experience" name="experience" placeholder="A short introduction or a link to your work" maxlength="800" rows="2"></textarea>
+          <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share my answers privately with the project owner.</label>
+          <button type="submit" class="collab-submit" disabled>Send application</button>
+        </fieldset>
+      </form>
       <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="looping-answer">Additional information</label><textarea id="looping-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
     </section>
-    <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
   </dialog>
 <!-- project-discussion:end -->
 </body>

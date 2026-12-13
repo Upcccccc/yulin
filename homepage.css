@@ -1,17 +1,3 @@
-@font-face {
-  font-family: 'STIX Two Text';
-  src: url('./assets/type/stix-two-text.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'DM Sans';
-  src: url('./assets/type/dm-sans.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
 :root {
   color-scheme: light;
   --ink: #20241f;
@@ -39,7 +25,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2058a1; outline-offs
 .masthead nav a { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .masthead nav img { display: block; flex: none; }
 nav a, .card h3 a { text-underline-offset: 4px; }
-nav a:hover, .card h3 a:hover { text-decoration: underline; }
+nav a:hover:not(.submit-project), .card h3 a:hover { text-decoration: underline; }
 .hero-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin: 56px 0 26px; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
 h1 { font-size: clamp(56px, 6.6vw, 96px); letter-spacing: -.062em; line-height: .98; }

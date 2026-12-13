@@ -22,7 +22,12 @@
       q('[data-application-form]').hidden=!!a||!!result.reviewer;
       q('[data-application-result]').hidden=!a;
       if(result.reviewer){message('You manage this project. Use the review inbox to review applications.');return;}
-      if(!a){message(`Connected as ${result.username}. Your answers go only to this project's reviewers.`);q('.collab-submit').disabled=false;q('.collab-submit').textContent='Send application';return;}
+      if (!a) {
+        message(`Connected as ${result.username}. Your application goes to the project’s reviewers.`);
+        const submit = q('[data-application-form] button[type=submit]');
+        submit.disabled = false;
+        return;
+      }
       message(`Application for ${result.username}`);
       q('[data-application-status]').textContent=labels[a.status]||a.status;
       q('[data-application-question]').textContent=a.question||a.decision_note||'';
@@ -31,8 +36,18 @@
       if(a.workspace_url)link.href=a.workspace_url;else link.removeAttribute('href');
     }
     async function refresh(){try{show(await api());}catch(error){message(error.message);}}
+    const localPreview = state.api && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+      && state.api !== location.origin;
+    if (localPreview) {
+      q('[data-application-form] fieldset').disabled = true;
+    }
     q('[data-application-login]').addEventListener('click',()=>{
       if(!state.api)return;
+      if (localPreview) {
+        const login = new URL('/auth/login/apply/' + encodeURIComponent(dialog.dataset.project), state.api);
+        window.open(login.href, '_blank', 'noopener,noreferrer');
+        return;
+      }
       state.popup=window.open(`${state.api}/auth/login?next=${encodeURIComponent('/popup/'+dialog.dataset.project)}`,'yulin-discord-login','popup,width=500,height=740');
       message(state.popup?'Complete Discord sign-in in the login window. Your form stays here.':'Allow the login popup, then try again. Your form stays here.');
     });
@@ -45,9 +60,12 @@
     q('[data-application-form]').addEventListener('submit',async event=>{
       event.preventDefault();
       if(!state.auth){message(state.api?'Connect Discord before submitting.':'Applications are not open yet. Nothing has been sent.');return;}
-      const button=q('[data-application-form] button[type=submit]');button.disabled=true;button.textContent='Sending…';
-      try{show(await api('POST',Object.fromEntries(new FormData(event.target))));}
-      catch(error){message(error.message);button.disabled=false;button.textContent='Send application';}
+      const button = event.target.querySelector('button[type=submit]');
+      if (!button || button.disabled) return;
+      const answers = Object.fromEntries(new FormData(event.target));
+      button.disabled = true;
+      try { show(await api('POST', answers)); }
+      catch (error) { message(error.message); button.disabled = false; }
     });
     q('[data-application-answer]').addEventListener('submit',async event=>{
       event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;
@@ -69,11 +87,6 @@
         else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;
         if(next!==undefined){event.preventDefault();selectTab(tabs[next],true);}
       });
-    });
-    q('[data-form-preview]').addEventListener('click',event=>{
-      const toggle=event.currentTarget,open=toggle.getAttribute('aria-expanded')!=='true';
-      toggle.setAttribute('aria-expanded',String(open));q('[data-application-form]').hidden=!open;
-      toggle.innerHTML=open?'Hide form preview <span aria-hidden="true">↑</span>':'View form preview <span aria-hidden="true">↓</span>';
     });
     function close(){
       if(dialog.classList.contains('is-closing'))return;
@@ -98,6 +111,8 @@
     if(!trigger||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     const dialog=document.getElementById(trigger.getAttribute('aria-controls'));
     if(!dialog||typeof dialog.showModal!=='function')return;
-    event.preventDefault();const state=states.get(dialog)||setup(dialog);state.trigger=trigger;dialog.showModal();
+    event.preventDefault();const state=states.get(dialog)||setup(dialog);state.trigger=trigger;
+    if(trigger.matches('.offer-collab, [data-apply]')) dialog.querySelector('[data-collab-tab="apply"]').click();
+    dialog.showModal();
   });
 })();

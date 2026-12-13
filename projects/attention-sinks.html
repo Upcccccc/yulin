@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Remaining Mysteries of Attention Sinks — Yulin 玉林</title>
+  <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../homepage.css?v=2">
+  <link rel="stylesheet" href="../catalog.css?v=8">
+  <link rel="stylesheet" href="./detail.css">
+  <script src="./timeline.js" defer></script>
+  <link rel="stylesheet" href="../footer.css">
+  <script src="../submit-project.js?v=8" defer></script>
+  <script src="../catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to project</a>
+  <header class="catalog-header">
+    <div class="catalog-bar">
+      <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../team.html">Team</a>
+        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="submit-project" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
+      </nav>
+    </div>
+    <form id="project-search" class="catalog-search" action="../" method="get" role="search" aria-label="Filter projects" autocomplete="off">
+      <div class="filter-field">
+        <label for="method">Method</label>
+        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
+        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
+      </div>
+      <div class="filter-field">
+        <label for="status">Status</label>
+        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
+        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
+      </div>
+      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
+      <button class="search-button" type="submit" aria-label="Search Projects"><img src="../assets/search.svg" alt="" width="19" height="19"></button>
+    </form>
+  </header>
+  <main id="main" class="project-page">
+    <header class="project-heading">
+      <a class="back-to-projects" href="../#mechanistic-interpretability"><span aria-hidden="true">←</span> Back to Projects</a>
+      <div class="project-title-line">
+        <h1>The Remaining Mysteries of Attention Sinks</h1>
+        <span class="project-meta"><span class="type-tag">Mechanistic interpretability</span><span class="status-tag published">Published</span><a class="resource paper" target="_blank" rel="noopener noreferrer" href="https://riddlehe.github.io/blog/the-remaining-mysteries-of-attention-sinks.html"><svg aria-hidden="true"><use href="./icons.svg#paper"></use></svg>Blog</a></span>
+      </div>
+    </header>
+    <div class="project-layout">
+      <article class="project-story">
+        <table class="highlights"><caption>Project highlights</caption>
+          <tbody>
+            <tr><th scope="row">Question</th><td>How does Qwen3-8B pick out the first token and give it so much attention?</td></tr>
+            <tr><th scope="row">Intervention</th><td>When a later token can attend only to itself in the first two layers, it can become a sink too.</td></tr>
+            <tr><th scope="row">Open question</th><td>What signal reaches the MLP in layer 6 and triggers the two large activations there?</td></tr>
+          </tbody>
+        </table>
+        <section class="research-thread" aria-labelledby="timeline">
+          <div class="journey-head"><h2 id="timeline">Project details</h2><button type="button" data-expand-all hidden>Expand all</button></div>
+          <ol>
+            <li>
+              <details open>
+                <summary><span class="step-title">Change the position encoding</span></summary>
+                <div class="step-body">
+                  <p>Giving the first token another position’s rotary encoding leaves the sink at the start of the sequence. Giving a later token the first position’s encoding also leaves the sink in place.</p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Replace the first token</span></summary>
+                <div class="step-body">
+                  <p>The authors tried every token in the Qwen3 vocabulary at the start of 32 sequences of 512 tokens. Most replacements received about 0.56 of the attention on average. A few drew more or less.</p>
+                  <figure class="timeline-figure"><img src="../assets/projects/sinks-vocabulary-scores.png" loading="lazy" alt="Attention received at the first position across the Qwen3 vocabulary, clustered around 0.56"></figure>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Force self-attention at later positions</span></summary>
+                <div class="step-body">
+                  <p>At positions 1, 4 and 8, the authors blocked attention to earlier tokens in layers 0 and 1. Subsequent tokens then gave the masked position about as much attention as the first token.</p>
+                  <figure class="timeline-figure"><img src="../assets/projects/sinks-mask-layers-0-1-b.png" loading="lazy" alt="Layer-by-layer attention from position 4 to position 0 with and without the early attention mask"></figure>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Ablate two output dimensions</span></summary>
+                <div class="step-body">
+                  <p>Two of the 4,096 output dimensions of the layer 6 MLP spike at the first token. Replacing both with their means across other tokens removes the sink. Replacing either one alone leaves it in place.</p>
+                  <figure class="timeline-figure"><img src="../assets/projects/sinks-mlp-output-ablation.png" loading="lazy" alt="Attention maps comparing individual and joint ablations of the two MLP output dimensions"></figure>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Trace the upstream signal</span></summary>
+                <div class="step-body">
+                  <p>Replacing the four largest outliers at the MLP input, even together, still produced both output spikes. Which feature of early self-attention triggers them remains open.</p>
+                </div>
+              </details>
+            </li>
+          </ol>
+        </section>
+        <footer class="project-credits">
+          <h2 id="authors">Authors</h2>
+          <ul class="authors">
+<li>Muyu He<a aria-label="Muyu He on X" class="profile" href="https://x.com/HeMuyu0327"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
+<li>Yuchen Liu<a aria-label="Yuchen Liu on X" class="profile" href="https://x.com/YuchenL52766559"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
+<li>Xiangming Gu</li>
+</ul>
+          <div class="paper-links">
+          <a class="resource paper" target="_blank" rel="noopener noreferrer" href="https://riddlehe.github.io/blog/the-remaining-mysteries-of-attention-sinks.html"><svg aria-hidden="true"><use href="./icons.svg#paper"></use></svg>Blog</a>
+          </div>
+        </footer>
+      </article>
+      <aside class="project-actions" aria-label="Project actions">
+        <a class="join-discussion" href="https://discord.com/channels/1580085187927216190/1580420773393469542" target="_blank" rel="noopener noreferrer">Join Discussion ↗</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <span>2026 Yulin</span>
+    <svg role="img" aria-label="X" width="16" height="16"><use href="./icons.svg#x"></use></svg>
+  </footer>
+</body>
+</html>

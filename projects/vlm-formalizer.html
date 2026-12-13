@@ -3,76 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VLM-as-formalizer — Yulin 玉林</title>
+  <title>VLM-as-Formalizer — Yulin 玉林</title>
   <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../homepage.css">
+  <link rel="stylesheet" href="../homepage.css?v=2">
+  <link rel="stylesheet" href="../catalog.css?v=8">
   <link rel="stylesheet" href="./detail.css">
-<link rel="stylesheet" href="../project-discussion.css?v=5">
-  <script src="../project-discussion.js?v=5" defer></script>
+  <script src="./timeline.js" defer></script>
+  <link rel="stylesheet" href="../footer.css">
+  <script src="../submit-project.js?v=8" defer></script>
+  <script src="../catalog.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead frame">
-    <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="34" height="34" alt="">Yulin</a>
-    <nav aria-label="Main navigation"><a href="../contributors.html"><img src="../assets/person.svg" width="16" height="16" alt=""> <span>Contributors</span></a><a href="https://discord.gg/5Fk3XsjWY"><img src="../assets/discord.svg" width="16" height="16" alt=""> <span>Discord</span></a></nav>
-  </header>
-  <main id="main" class="project-sheet">
-    <article>
-      <h1>VLM-as-formalizer</h1>
-      <div class="resource-links">
-        <a class="resource paper" href="https://arxiv.org/abs/2509.21576"><svg aria-hidden="true"><use href="./icons.svg#paper"/></svg>Paper</a>
-        <a class="resource code" href="https://github.com/RiddleHe/vlm-as-formalizer"><svg aria-hidden="true"><use href="./icons.svg#code"/></svg>Code</a>
-      <a class="resource" href="https://discord.com/channels/1580085187927216190/1580420773393469542" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./icons.svg#icon-collab"/></svg>Collab</a>
+  <a class="skip" href="#main">Skip to project</a>
+  <header class="catalog-header">
+    <div class="catalog-bar">
+      <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../team.html">Team</a>
+        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="submit-project" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
+      </nav>
+    </div>
+    <form id="project-search" class="catalog-search" action="../" method="get" role="search" aria-label="Filter projects" autocomplete="off">
+      <div class="filter-field">
+        <label for="method">Method</label>
+        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
+        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
       </div>
-      <table class="project-facts" aria-label="Project details">
-        <tbody>
-          <tr>
-            <th scope="row">Authors</th>
-            <td>
-              <ul class="authors">
-                <li>Muyu He<a class="profile" href="https://x.com/HeMuyu0327" aria-label="Muyu He on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
-                <li>Yuxi Zheng</li>
-                <li>Yuchen Liu<a class="profile" href="https://x.com/YuchenL52766559" aria-label="Yuchen Liu on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
-                <li>Zijian An</li>
-                <li>Bill Cai</li>
-                <li>Jiani Huang</li>
-                <li>Lifeng Zhou</li>
-                <li>Feng Liu</li>
-                <li>Ziyang Li</li>
-                <li>Li Zhang</li>
-              </ul>
-            </td>
-          </tr>
-          <tr><th scope="row">Status</th><td><span class="project-status published">Published</span></td></tr>
-          <tr><th scope="row">Launch date</th><td><time datetime="2025-09-25">September 25, 2025</time></td></tr>
-        </tbody>
-      </table>
-      <section class="project-section abstract">
-        <h2>Abstract</h2>
-        <p>A vision-language model can approach a planning task by describing the objects, relations and goal in a formal language, then handing the problem to a solver. We compared five ways to construct these descriptions and evaluated them on three benchmarks, including scenes with multiple views and low-quality images. Formalizing the problem produced better plans than asking the model to generate actions directly. Weaker models struggled most with relations between objects. Captions and scene graphs helped in some settings, but their benefits varied.</p>
-      </section>
-    </article>
+      <div class="filter-field">
+        <label for="status">Status</label>
+        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
+        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
+      </div>
+      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
+      <button class="search-button" type="submit" aria-label="Search Projects"><img src="../assets/search.svg" alt="" width="19" height="19"></button>
+    </form>
+  </header>
+  <main id="main" class="project-page">
+    <header class="project-heading">
+      <a class="back-to-projects" href="../#evaluation"><span aria-hidden="true">←</span> Back to Projects</a>
+      <div class="project-title-line">
+        <h1>VLM-as-Formalizer</h1>
+        <span class="project-meta"><span class="type-tag">Agentic Eval</span><span class="status-tag published">Published</span><a class="resource paper" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2509.21576"><svg aria-hidden="true"><use href="./icons.svg#paper"></use></svg>Paper</a></span>
+      </div>
+    </header>
+    <div class="project-layout">
+      <article class="project-story">
+        <table class="highlights"><caption>Project highlights</caption>
+          <tbody>
+            <tr><th scope="row">Approach</th><td>A vision-language model describes the scene and goal in a formal language.</td></tr>
+            <tr><th scope="row">Planner</th><td>A solver turns the formal description into actions.</td></tr>
+            <tr><th scope="row">Comparison</th><td>Five ways to build the description were tested across three benchmarks.</td></tr>
+            <tr><th scope="row">Result</th><td>Formalization produced better plans than direct action generation.</td></tr>
+          </tbody>
+        </table>
+        <section class="research-thread" aria-labelledby="timeline">
+          <div class="journey-head"><h2 id="timeline">Project details</h2><button type="button" data-expand-all hidden>Expand all</button></div>
+          <ol>
+          <li>
+            <details open>
+              <summary><span class="step-title">Formalize the scene</span></summary>
+              <div class="step-body">
+                <p>The model specifies objects, relations, and a goal. A solver uses those inputs to generate the plan.</p><figure class="timeline-figure"><img src="../assets/projects/vlm-formalizer.svg" loading="lazy" alt="Visual planning with a formalizer and a solver"></figure>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="step-title">Compare planning methods</span></summary>
+              <div class="step-body">
+                <p>Across three benchmarks, the study compared five ways to construct the formal description, including settings with multiple views and degraded images.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="step-title">Locate errors in the description</span></summary>
+              <div class="step-body">
+                <p>Weaker models struggled most with relations between objects. Captions and scene graphs helped in some settings, with varying benefits.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="step-title">Open question</span></summary>
+              <div class="step-body">
+                <p>Would improving relation recognition reduce planning errors on scenes with multiple views?</p>
+              </div>
+            </details>
+          </li>
+          </ol>
+        </section>
+        <footer class="project-credits">
+          <h2 id="authors">Authors</h2>
+          <ul class="authors">
+<li>Muyu He<a aria-label="Muyu He on X" class="profile" href="https://x.com/HeMuyu0327"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
+<li>Yuxi Zheng</li>
+<li>Yuchen Liu<a aria-label="Yuchen Liu on X" class="profile" href="https://x.com/YuchenL52766559"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
+<li>Zijian An</li>
+<li>Bill Cai</li>
+<li>Jiani Huang</li>
+<li>Lifeng Zhou</li>
+<li>Feng Liu</li>
+<li>Ziyang Li</li>
+<li>Li Zhang</li>
+</ul>
+          <div class="paper-links">
+          <a class="resource paper" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2509.21576"><svg aria-hidden="true"><use href="./icons.svg#paper"></use></svg>Paper</a>
+<a class="resource code" target="_blank" rel="noopener noreferrer" href="https://github.com/RiddleHe/vlm-as-formalizer"><svg aria-hidden="true"><use href="./icons.svg#code"></use></svg>Code</a>
+          </div>
+        </footer>
+      </article>
+      <aside class="project-actions" aria-label="Project actions">
+        <a class="join-discussion" href="https://discord.com/channels/1580085187927216190/1580420773393469542" target="_blank" rel="noopener noreferrer">Join Discussion ↗</a>
+      </aside>
+    </div>
   </main>
-<!-- project-discussion:start -->
-  <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title" data-project="vlm-formalizer" data-application-api="">
-    <header><div><p class="collab-eyebrow">YULIN COMMUNITY</p><h2 id="discussion-title">Collaborate</h2><p class="collab-project-name">VLM-as-formalizer</p></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
-    <div class="collab-tabs" role="tablist" aria-label="Collaboration options"><button type="button" role="tab" id="vlm-formalizer-discussion-tab" aria-controls="vlm-formalizer-discussion-panel" aria-selected="true" data-collab-tab="discussion">Discussion</button><button type="button" role="tab" id="vlm-formalizer-apply-tab" aria-controls="vlm-formalizer-apply-panel" aria-selected="false" tabindex="-1" data-collab-tab="apply">Apply to join</button></div>
-    <section class="collab-discussion" role="tabpanel" id="vlm-formalizer-discussion-panel" aria-labelledby="vlm-formalizer-discussion-tab" data-collab-panel="discussion"><div><span class="collab-badge">OPEN DISCUSSION</span><h3>Explore the idea together.</h3><p>A dedicated discussion has not been configured for this project yet.</p></div><a href="https://discord.com/channels/1580085187927216190/1580420773393469542" target="_blank" rel="noopener noreferrer">Browse community projects ↗</a></section>
-    <section class="collab-application" role="tabpanel" id="vlm-formalizer-apply-panel" aria-labelledby="vlm-formalizer-apply-tab" data-collab-panel="apply" hidden><h3>Join the project team</h3><p class="collab-description">Owner approval · Private workspace</p>
-      <p data-application-message role="status">Team applications are not open yet. You can join the public discussion in the meantime.</p>
-      <button type="button" class="collab-login" data-application-login hidden>Connect Discord</button>
-      <button type="button" class="collab-preview-toggle" data-form-preview aria-expanded="false" aria-controls="vlm-formalizer-preview" >View form preview <span aria-hidden="true">↓</span></button>
-      <form id="vlm-formalizer-preview" data-application-form hidden><fieldset disabled><legend class="collab-preview-label">Preview only — this form cannot be submitted yet</legend>
-        <label for="vlm-formalizer-contribution">What would you like to contribute?</label><textarea id="vlm-formalizer-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
-        <label for="vlm-formalizer-experience">Relevant experience or links <span>(optional)</span></label><textarea id="vlm-formalizer-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
-        <label for="vlm-formalizer-availability">Time or resources you can offer</label><input id="vlm-formalizer-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
-        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
-        <button type="submit" class="collab-submit" disabled>Preview only</button>
-      </fieldset></form>
-      <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="vlm-formalizer-answer">Additional information</label><textarea id="vlm-formalizer-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
-    </section>
-    <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
-  </dialog>
-<!-- project-discussion:end -->
+  <footer class="site-footer">
+    <span>2026 Yulin</span>
+    <svg role="img" aria-label="X" width="16" height="16"><use href="./icons.svg#x"></use></svg>
+  </footer>
 </body>
 </html>

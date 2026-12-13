@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YULIN_TITLE — Yulin 玉林</title>
+  <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../homepage.css?v=2">
+  <link rel="stylesheet" href="../catalog.css?v=8">
+  <link rel="stylesheet" href="./detail.css">
+  <script src="./timeline.js" defer></script>
+  <link rel="stylesheet" href="../footer.css">
+  <script src="../submit-project.js?v=8" defer></script>
+  <script src="../catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to project</a>
+  <header class="catalog-header">
+    <div class="catalog-bar">
+      <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../team.html">Team</a>
+        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="submit-project" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
+      </nav>
+    </div>
+    <form id="project-search" class="catalog-search" action="../" method="get" role="search" aria-label="Filter projects" autocomplete="off">
+      <div class="filter-field">
+        <label for="method">Method</label>
+        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
+        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
+      </div>
+      <div class="filter-field">
+        <label for="status">Status</label>
+        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
+        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
+      </div>
+      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
+      <button class="search-button" type="submit" aria-label="Search Projects"><img src="../assets/search.svg" alt="" width="19" height="19"></button>
+    </form>
+  </header>
+  <main id="main" class="project-page">
+    YULIN_BODY
+  </main>
+  <footer class="site-footer">
+    <span>2026 Yulin</span>
+    <svg role="img" aria-label="X" width="16" height="16"><use href="./icons.svg#x"></use></svg>
+  </footer>
+</body>
+</html>

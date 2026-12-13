@@ -1,0 +1,15 @@
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 18px max(clamp(16px, 5vw, 80px), calc((100% - 1380px) / 2));
+  border-top: 1px solid #e2e4da;
+  background: #faf9f4;
+  color: #264a38;
+  font-size: 14px;
+}
+
+.site-footer a { margin: 0; }
+.site-footer svg { flex: none; fill: currentColor; }

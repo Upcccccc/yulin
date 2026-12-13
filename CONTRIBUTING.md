@@ -1,13 +1,10 @@
-# Share a workstream
+# Share a project on Yulin
 
-Research from any field is welcome. One workstream follows one question and can have several authors and experiments.
+Use **Submit Project** on the [site](https://upcccccc.github.io/journey-to-the-west/) and paste the starter prompt into your coding assistant. You can also follow the [submission guide and example](skills/nimbus-submit-project/SKILL.md) yourself.
 
-1. Use [the Skill](skills/nimbus-workstream/SKILL.md) with a compatible agent, or describe your work in a GitHub issue.
-2. Include the question, contributors, experiments, results, evidence, limitations and next useful step. Keep proposed tests separate from measured results.
-3. Review which files and links are public. Do not include credentials, private notebooks or large model checkpoints.
-4. Submit a draft PR with `content/workstreams/<stable-id>/record.json` and `README.md`, plus approved small figures if needed. Existing workstream updates should reuse its ID and submission PR. Contributors without repository write access can use a fork or an issue.
-5. A maintainer checks the evidence and attribution, then integrates the approved record into the website. **Merging a record alone does not create a website page yet.**
+1. Put one project.json and the public figures it references in `content/workstreams/<slug>/`. Use the original author order. Include only public material. Include evidence and figure attribution in the PR.
+2. Preview in a disposable copy with `python3 .github/scripts/intake.py --site .` and `python3 .github/scripts/discord_projects.py --site . --check --render`. Do not include generated pages or bot configuration in the submission.
+3. Open a draft pull request against main. Make corrections on the same branch. A maintainer checks the evidence, credits, scope and permission to publish. After merge, the publication workflow generates the card and page, creates or reuses its public Discord thread and publishes the link.
+4. Ask a maintainer privately to verify the owner and connect a private team for ongoing work. No private access is granted by a public post, PR or application.
 
-The current v1 checker is `python3 skills/nimbus-workstream/scripts/prepare.py path/to/record.json --check`. Its format checks cannot verify a scientific claim or publication permission. Completed numbers without public evidence may be preserved in prose as author-reported, with structured metrics left empty.
-
-The website currently deploys after pushes to main. A twice-daily publication schedule and Discord Bot are possible future changes, not active services. Never run submitted reproduction code simply to review a post.
+Existing hand-authored projects keep their original pages. Older record.json submissions remain research records and do not publish a page by themselves. Never run a contributor's code to review their claims.

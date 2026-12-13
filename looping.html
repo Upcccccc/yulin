@@ -7,12 +7,42 @@
   <meta name="description" content="A design prototype for an open research community: follow experiments, reproduce results, and contribute compute.">
   <title>Yulin 玉林 — Open questions. Shared experiments.</title>
   <link rel="icon" href="./ginkgo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./journey.css"><link rel="stylesheet" href="./motion.css"><script type="module" src="./motion.js"></script>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./journey.css"><link rel="stylesheet" href="./motion.css">
+  <link rel="stylesheet" href="./footer.css"><script type="module" src="./motion.js"></script>
   <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./catalog-header.css?v=5">
+  <script src="./catalog.js" defer></script>
+  <script src="./submit-project.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to research</a>
-<header class="site-header wrap"><a class="brand journey-brand" href="./"><img class="cloud-mark" src="./ginkgo.svg" width="40" height="40" alt=""><span>Yulin<small>Shared compute. Open research.</small></span></a><nav aria-label="Main navigation"><a href="./#workstreams">Workstreams</a><a href="./#compute">Compute</a><a href="./team.html">Team</a><a href="./#community">Community</a></nav><a class="button outline" href="https://discord.gg/5Fk3XsjWY"><img src="./assets/discord.svg" width="16" height="16" alt=""> <span>Discord</span></a></header>
+<header class="catalog-header">
+    <div class="catalog-bar">
+      <a class="wordmark" href="./" aria-label="Yulin home"><img src="./ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <nav aria-label="Main navigation">
+        <a href="./">Home</a>
+        <a href="./team.html">Team</a>
+        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="submit-project" href="./skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
+      </nav>
+    </div>
+    <form id="project-search" class="catalog-search" action="./" method="get" role="search" aria-label="Filter projects" autocomplete="off">
+      <div class="filter-field">
+        <label for="method">Method</label>
+        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
+        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
+      </div>
+      <div class="filter-field">
+        <label for="status">Status</label>
+        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
+        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
+      </div>
+      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
+      <button class="search-button" type="submit" aria-label="Search Projects"><img src="./assets/search.svg" alt="" width="19" height="19"></button>
+    </form>
+  </header>
 <main id="main"><div class="wrap"><a class="back-link" href="./#workstreams">All workstreams</a></div>
   <section class="project-title wrap"><p class="breadcrumb">LLM architecture / Looping</p><h1>When should a model reuse its layers?</h1><p>Follow a question through random and learned layer selection. Each node records the change, result and what remains uncertain.</p><p class="project-authors">Workstream: Yuchen, Muyu & Michael · Research snapshot, December 2026</p><div class="researchers"><a class="researcher-link" href="https://x.com/YuchenL52766559" aria-label="Yuchen Liu on X"><img src="./assets/yuchen.png" alt="" width="28" height="28"><span>Yuchen</span></a><a class="researcher-link" href="https://x.com/HeMuyu0327" aria-label="Muyu He on X"><img src="./assets/muyu-graduation.png" alt="" width="28" height="28"><span>Muyu</span></a><a class="researcher-link" href="https://x.com/Xinming01122" aria-label="Michael Li on X"><img src="./assets/michael.png" alt="" width="28" height="28"><span>Michael</span></a></div></section>
   <section class="research wrap" id="research" aria-labelledby="map-heading">
@@ -38,7 +68,12 @@
   </section>
 
 <section class="graph-figure wrap"><h2>Training progress and the remaining gap</h2><figure><a href="./assets/looping-comparison.png"><img src="./assets/looping-comparison.png" loading="lazy" alt="Audited comparison of full looping, random regional selection and learned regional selection, with training progress and final validation BPB."></a><figcaption>Original audited comparison, December 6. Full looping: 0.775978; random selection: 0.768938; learned selection: 0.769669. Lower validation BPB is better. The learned policy improves on full looping but does not beat random selection in this seed.</figcaption></figure></section></main>
-<footer class="wrap"><span class="brand">Yulin 玉林</span><p>Shared compute. Open research.</p><a href="https://github.com/Upcccccc/journey-to-the-west">Website source</a></footer>
+
+  <footer class="site-footer">
+    <span>2026 Yulin</span>
+    <a href="https://github.com/Upcccccc/journey-to-the-west">Website source</a>
+    <svg role="img" aria-label="X" width="16" height="16"><use href="./projects/icons.svg#x"></use></svg>
+  </footer>
 <dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="wrap">JavaScript is needed for selecting experiments. The research links above still work. See the repository for the complete records.</p></noscript>

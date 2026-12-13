@@ -1,1 +1,87 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f6fb"><meta name="description" content="Meet Yuchen Liu, Muyu He and Michael Li, the team behind Yulin 玉林. Shared compute and open research."><title>Team — Yulin 玉林</title><link rel="icon" type="image/svg+xml" href="./ginkgo.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./journey.css"><link rel="stylesheet" href="./motion.css"><script type="module" src="./motion.js"></script></head><body><a class="skip" href="#main">Skip to team</a><header class="site-header wrap"><a class="brand journey-brand" href="./"><img class="cloud-mark" src="./ginkgo.svg" width="40" height="40" alt=""><span>Yulin<small>Shared compute. Open research.</small></span></a><nav aria-label="Main navigation"><a href="./#workstreams">Workstreams</a><a href="./#compute">Compute</a><a href="./team.html" aria-current="page">Team</a><a href="./#community">Community</a></nav><a class="button outline" href="https://discord.gg/5Fk3XsjWY"><img src="./assets/discord.svg" width="16" height="16" alt=""> <span>Discord</span></a></header><main id="main" class="wrap team-page"><section class="team-intro"><p class="breadcrumb">The people behind the work</p><h1>A shared journey<br>starts with people.</h1><p>We share research, experiments and compute. Our current work explores model architectures, and the community is open to questions across fields.</p></section><div class="team-grid"><article class="person-card" id="yuchen"><img class="person-photo" src="./assets/yuchen.png" width="400" height="400" alt="Yuchen Liu"><div class="person-info"><h2>Yuchen Liu</h2><p>Working on looping and attention architectures. Interested in sharing experiments, code and compute.</p><nav class="person-links" aria-label="Yuchen Liu profiles"><a href="https://x.com/YuchenL52766559">X / Twitter</a><a href="https://www.linkedin.com/in/liuyuche/">LinkedIn</a><a href="mailto:yql6113@gmail.com">Email</a></nav></div></article><article class="person-card" id="muyu"><img class="person-photo" src="./assets/muyu-graduation.png" width="400" height="400" alt="Muyu He"><div class="person-info"><h2>Muyu He</h2><p>Exploring simpler attention architectures and sharing the findings through open research notes.</p><nav class="person-links" aria-label="Muyu He profiles"><a href="https://x.com/HeMuyu0327">X / Twitter</a><a href="https://www.linkedin.com/in/muyu-he/">LinkedIn</a><a href="mailto:muyuhe0327@gmail.com">Email</a></nav></div></article><article class="person-card" id="michael"><img class="person-photo" src="./assets/michael.png" width="400" height="400" alt="Michael Li"><div class="person-info"><h2>Michael Li</h2><p>Working on looping and attention experiments, from model changes to training comparisons.</p><nav class="person-links" aria-label="Michael Li profiles"><a href="https://x.com/Xinming01122">X / Twitter</a><a href="https://www.linkedin.com/in/michael-li-abb67321b/">LinkedIn</a></nav></div></article></div><section class="team-invite"><div><h2>Bring your own question.</h2><p>Join a research discussion, share a workstream, or help someone run their next experiment.</p></div><a class="button primary" href="https://discord.gg/5Fk3XsjWY">Join the community</a></section></main><footer class="wrap"><a class="brand" href="./"><img src="./ginkgo.svg" width="28" height="28" alt="">Yulin 玉林</a><p>Shared compute. Open research.</p><a href="./#workstreams">Explore the work</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the Yulin team.">
+  <title>Team — Yulin 玉林</title>
+  <link rel="icon" href="./ginkgo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./homepage.css?v=2">
+  <link rel="stylesheet" href="./catalog.css?v=8">
+  <link rel="stylesheet" href="./footer.css">
+  <script src="./catalog.js" defer></script>
+  <script src="./submit-project.js?v=8" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to team</a>
+<header class="catalog-header">
+    <div class="catalog-bar">
+      <a class="wordmark" href="./" aria-label="Yulin home"><img src="./ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <nav aria-label="Main navigation">
+        <a href="./">Home</a>
+        <a href="./team.html" aria-current="page">Team</a>
+        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="submit-project" href="./skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
+      </nav>
+    </div>
+    <form id="project-search" class="catalog-search" action="./" method="get" role="search" aria-label="Filter projects" autocomplete="off">
+      <div class="filter-field">
+        <label for="method">Method</label>
+        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
+        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
+      </div>
+      <div class="filter-field">
+        <label for="status">Status</label>
+        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
+        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
+      </div>
+      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
+      <button class="search-button" type="submit" aria-label="Search Projects"><img src="./assets/search.svg" alt="" width="19" height="19"></button>
+    </form>
+  </header>
+  <main id="main" class="catalog team-page">
+    <h1>Team</h1>
+    <div class="team-grid">
+<article class="person-card" id="yuchen">
+<img alt="Yuchen Liu" class="person-photo" height="400" src="./assets/yuchen.png" width="400"/>
+<div class="person-info">
+<h2>Yuchen Liu</h2>
+<p>Working on looping and attention architectures. Interested in sharing experiments, code and compute.</p>
+<nav aria-label="Yuchen Liu profiles" class="person-links">
+<a href="https://x.com/YuchenL52766559">X / Twitter</a>
+<a href="https://www.linkedin.com/in/liuyuche/">LinkedIn</a>
+</nav>
+</div>
+</article>
+<article class="person-card" id="muyu">
+<img alt="Muyu He" class="person-photo" height="400" src="./assets/muyu-graduation.png" width="400"/>
+<div class="person-info">
+<h2>Muyu He</h2>
+<p>The shepherd (Mu 牧) of language (Yu 语) models</p>
+<nav aria-label="Muyu He profiles" class="person-links">
+<a href="https://x.com/HeMuyu0327">X / Twitter</a>
+<a href="https://riddlehe.github.io/">Website</a>
+</nav>
+</div>
+</article>
+<article class="person-card" id="michael">
+<img alt="Michael Li" class="person-photo" height="400" src="./assets/michael.png" width="400"/>
+<div class="person-info">
+<h2>Xinming (Michael) Li</h2>
+<p>Working on looping and attention experiments, from model changes to training comparisons.</p>
+<nav aria-label="Michael Li profiles" class="person-links">
+<a href="https://x.com/Xinming01122">X / Twitter</a>
+<a href="https://www.linkedin.com/in/michael-li-abb67321b/">LinkedIn</a>
+</nav>
+</div>
+</article>
+</div>
+  </main>
+  <footer class="site-footer">
+    <span>2026 Yulin</span>
+    <svg role="img" aria-label="X" width="16" height="16"><use href="./projects/icons.svg#x"></use></svg>
+  </footer>
+</body>
+</html>

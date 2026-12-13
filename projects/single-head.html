@@ -3,107 +3,224 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Single-head full attention — Yulin 玉林</title>
+  <title>Single-Head Full Attention — Yulin 玉林</title>
   <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../homepage.css">
+  <link rel="stylesheet" href="../homepage.css?v=2">
+  <link rel="stylesheet" href="../catalog.css?v=8">
   <link rel="stylesheet" href="./detail.css">
-  <script src="../project-rows.js" defer></script>
-  <link rel="stylesheet" href="../project-discussion.css?v=5">
-  <script src="../project-discussion.js?v=5" defer></script>
+  <script src="./timeline.js" defer></script>
+  <script src="../submit-project.js?v=8" defer></script>
+<link rel="stylesheet" href="../footer.css">
+  <script src="../catalog.js" defer></script>
+<link rel="stylesheet" href="../project-discussion.css?v=14">
+  <script src="../project-discussion.js?v=14" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead frame">
-    <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="34" height="34" alt="">Yulin</a>
-    <nav aria-label="Main navigation"><a href="../contributors.html"><img src="../assets/person.svg" width="16" height="16" alt=""> <span>Contributors</span></a><a href="https://discord.gg/5Fk3XsjWY"><img src="../assets/discord.svg" width="16" height="16" alt=""> <span>Discord</span></a></nav>
-  </header>
-  <main id="main" class="project-sheet">
-    <article>
-      <h1>Single-head full attention</h1>
-      <div class="resource-links">
-        <a class="resource paper" href="https://riddlehe.github.io/blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html"><svg aria-hidden="true"><use href="./icons.svg#paper"/></svg>Paper</a>
-        <a class="resource code" href="https://github.com/RiddleHe/nanochat/tree/research/bank_of_values"><svg aria-hidden="true"><use href="./icons.svg#code"/></svg>Code</a>
-        <a class="resource" href="https://discord.com/channels/1580085187927216190/1580434963575218176" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./icons.svg#icon-collab"/></svg>Collab</a>
+  <a class="skip" href="#main">Skip to project</a>
+  <header class="catalog-header">
+    <div class="catalog-bar">
+      <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../team.html">Team</a>
+        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="submit-project" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
+      </nav>
+    </div>
+    <form id="project-search" class="catalog-search" action="../" method="get" role="search" aria-label="Filter projects" autocomplete="off">
+      <div class="filter-field">
+        <label for="method">Method</label>
+        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
+        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
       </div>
-      <table class="project-facts" aria-label="Project details">
-        <tbody>
-          <tr>
-            <th scope="row">Authors</th>
-            <td>
-              <ul class="authors">
-                <li>Muyu He<a class="profile" href="https://x.com/HeMuyu0327" aria-label="Muyu He on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
-                <li>Yuchen Liu<a class="profile" href="https://x.com/YuchenL52766559" aria-label="Yuchen Liu on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
-                <li>Xinming Li<a class="profile" href="https://x.com/Xinming01122" aria-label="Xinming Li on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
-                <li>Li Zhang</li>
-              </ul>
-            </td>
-          </tr>
-          <tr><th scope="row">Status</th><td><span class="project-status ongoing">Ongoing</span></td></tr>
-          <tr><th scope="row">Launch date</th><td><time datetime="2027-01-22">January 22, 2027</time></td></tr>
-        </tbody>
-      </table>
-      <section class="project-section abstract">
-        <h2>Abstract</h2>
-        <p>Can full attention read the entire context with one head? Starting from a 780M-parameter model, we replaced the twelve heads in each of its six full-attention layers with one. The new head reads normalized token embeddings as values and uses a learnable attention sink. At matched training compute, validation loss fell from 0.7244 to 0.7230 bits per byte (BPB).</p>
-      </section>
-      <section class="project-section collection" aria-labelledby="findings">
-        <div class="collection-header">
-          <h2 id="findings">Findings</h2>
-          <div class="row-controls" hidden>
-            <button type="button" data-step="-1" aria-label="Previous finding" aria-controls="findings-row">←</button>
-            <button type="button" data-step="1" aria-label="Next finding" aria-controls="findings-row">→</button>
+      <div class="filter-field">
+        <label for="status">Status</label>
+        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
+        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
+        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
+      </div>
+      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
+      <button class="search-button" type="submit" aria-label="Search Projects"><img src="../assets/search.svg" alt="" width="19" height="19"></button>
+    </form>
+  </header>
+  <main id="main" class="project-page">
+    <header class="project-heading">
+      <a class="back-to-projects" href="../#architecture"><span aria-hidden="true">←</span> Back to Projects</a>
+      <div class="project-title-line">
+        <h1>Single-Head Full Attention</h1>
+        <span class="project-meta"><span class="type-tag">Architecture</span><span class="status-tag ongoing">Ongoing</span><a class="resource paper" target="_blank" rel="noopener noreferrer" href="https://riddlehe.github.io/blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html"><svg aria-hidden="true"><use href="./icons.svg#paper"></use></svg>Paper</a></span>
+      </div>
+    </header>
+    <section class="collaboration-needs" aria-labelledby="needs-heading">
+      <h2 id="needs-heading">Collaboration needs</h2>
+      <p>Finishing the 1.5B-parameter, 100B-token run within one month requires more compute, ideally 4–8 GPUs for about 1.5 weeks.</p>
+    </section>
+    <div class="project-layout">
+      <article class="project-story">
+        <table class="highlights"><caption>Project highlights</caption>
+          <tbody>
+            <tr><th scope="row">Existing approaches</th><td>Sparse attention and sliding-window attention reduce compute by reading fewer tokens from the context.</td></tr>
+            <tr><th scope="row">Innovation</th><td>We find that a single head can read the full context when we simplify only the full-attention layers, use normalized token embeddings as values, and add a learnable attention sink.</td></tr>
+            <tr><th scope="row">Placement</th><td>Use one head in all six full-attention layers, including the final layer. Keep all twelve heads in the sliding-window layers.</td></tr>
+            <tr><th scope="row">Result</th><td>At matched training compute, validation loss fell from 0.7244 bits per byte (BPB) for the 780M-parameter baseline to 0.7230 BPB, a reduction of 0.0014 BPB.</td></tr>
+          </tbody>
+        </table>
+        <section class="research-thread" aria-labelledby="timeline">
+          <div class="journey-head"><h2 id="timeline">Project details</h2><button type="button" data-expand-all hidden>Expand all</button></div>
+          <ol>
+          <li id="observation">
+            <details>
+              <summary><span class="step-title">Value projections favored token embeddings</span></summary>
+              <div class="step-body">
+                <p>Given a choice of inputs, value projections consistently assigned high weight to the original embeddings.</p>
+                <figure class="timeline-figure"><img src="../assets/projects/qkv-routing.svg" loading="lazy" alt="QKV routing heatmaps for embedding, attention and feedforward sources"></figure>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="step-title">One head from shared values</span></summary>
+              <div class="step-body">
+                <p>For a given query, each head uses the same normalized token embedding <var>e</var><sub>j</sub> at position <var>j</var>. Only its attention weight <var>a</var><sub>hj</sub> varies by head. Averaging the head outputs lets us collect the terms for each token.</p>
+                <p class="derivation">mean<sub>h</sub>(∑<sub>j</sub> a<sub>hj</sub> e<sub>j</sub>) = ∑<sub>j</sub> mean<sub>h</sub>(a<sub>hj</sub>) e<sub>j</sub></p>
+                <p>The result is one weighted sum before the output projection. Each weight is averaged after softmax. This motivates testing whether a single learned head can produce useful weights directly.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="step-title">The first token absorbed attention</span></summary>
+              <div class="step-body">
+                <p>With embeddings as values, several full-attention layers gave the first token more attention than the median visible token.</p>
+                <figure class="timeline-figure"><img src="../assets/projects/attention-sink.svg" loading="lazy" alt="First-token and median attention at the six full-attention layers"></figure>
+              </div>
+            </details>
+          </li>
+          <li id="experiment">
+            <details open>
+              <summary><span class="step-title">Sliding-window replacement raised loss</span></summary>
+              <div class="step-body">
+                <p>With one head and embedding values in six sliding-window layers, loss reached 0.7264 BPB without a learnable sink, above the 0.7244 BPB baseline.</p>
+                <div class="evidence">
+                  <table>
+                    <caption>Placement comparison without a learnable sink</caption>
+                    <thead><tr><th scope="col">Single-head placement</th><th scope="col">Validation BPB ↓</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">None (baseline)</th><td>0.7244</td></tr>
+                      <tr><th scope="row">Six sliding-window layers</th><td>0.7264</td></tr>
+                      <tr><th scope="row">Six full-attention layers</th><td>0.7240</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li id="controls">
+            <details>
+              <summary><span class="step-title">The final layer mattered</span></summary>
+              <div class="step-body">
+                <p>Without a learnable sink, simplifying the first five full-attention layers reached 0.7246 BPB. Including the sixth lowered loss to 0.7240 BPB, below baseline.</p>
+                <div class="evidence">
+                  <table>
+                    <caption>Final-layer comparison without a learnable sink</caption>
+                    <thead><tr><th scope="col">Full-attention layers simplified</th><th scope="col">Validation BPB ↓</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">None (baseline)</th><td>0.7244</td></tr>
+                      <tr><th scope="row">First five</th><td>0.7246</td></tr>
+                      <tr><th scope="row">All six, including the final layer</th><td>0.7240</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="step-title">Sink effects differed by architecture</span></summary>
+              <div class="step-body">
+                <p>Adding the sink lowered single-head loss from 0.7240 to 0.7230 BPB. Baseline loss rose from 0.7244 to 0.7245 BPB.</p>
+                <div class="evidence">
+                  <table>
+                    <caption>Validation BPB with and without a learnable sink (lower is better)</caption>
+                    <thead><tr><th scope="col">Model</th><th scope="col">Without sink</th><th scope="col">With sink</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Baseline</th><td>0.7244</td><td>0.7245</td></tr>
+                      <tr><th scope="row">Single head in all six full-attention layers</th><td>0.7240</td><td>0.7230</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="step-title">Next step</span></summary>
+              <div class="step-body">
+                <p>Test single-head full attention at 1.5B parameters on 100B training tokens.</p>
+              </div>
+            </details>
+          </li>
+          </ol>
+          <!-- team-discussion -->
+          <aside class="team-note">
+            <h3><svg aria-hidden="true"><use href="./icons.svg#lock"/></svg>Continue with the team</h3>
+            <p>Discuss unpublished work with the team on Discord after approval.</p>
+            <div class="team-note-actions">
+              <button type="button" data-apply data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion">Apply to join</button>
+            </div>
+          </aside>
+        </section>
+        <footer class="project-credits">
+          <h2 id="authors">Authors</h2>
+          <ul class="authors">
+<li>Muyu He<a aria-label="Muyu He on X" class="profile" href="https://x.com/HeMuyu0327"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
+<li>Yuchen Liu<a aria-label="Yuchen Liu on X" class="profile" href="https://x.com/YuchenL52766559"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
+<li>Xinming Li<a aria-label="Xinming Li on X" class="profile" href="https://x.com/Xinming01122"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
+<li>Li Zhang</li>
+</ul>
+          <div class="paper-links">
+          <a class="resource paper" target="_blank" rel="noopener noreferrer" href="https://riddlehe.github.io/blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html"><svg aria-hidden="true"><use href="./icons.svg#paper"></use></svg>Paper</a>
+<a class="resource code" target="_blank" rel="noopener noreferrer" href="https://github.com/RiddleHe/nanochat/tree/research/bank_of_values"><svg aria-hidden="true"><use href="./icons.svg#code"></use></svg>Code</a>
           </div>
-        </div>
-        <div class="project-row findings-row" id="findings-row" tabindex="0" role="region" aria-labelledby="findings">
-          <figure class="finding">
-            <a class="finding-plot" href="../assets/projects/single-head.svg"><img loading="lazy" src="../assets/projects/single-head.svg" alt="Validation loss curves for all six models over the final 20 percent of training"></a>
-            <figcaption><strong>One head per full-attention layer lowered loss.</strong> The single-head model with a learnable sink finished at 0.7230 BPB, compared with 0.7244 for the twelve-head baseline.</figcaption>
-          </figure>
-          <figure class="finding">
-            <a class="finding-plot" href="../assets/projects/qkv-routing.svg"><img loading="lazy" src="../assets/projects/qkv-routing.svg" alt="QKV routing heatmaps for embedding, attention and feedforward sources"></a>
-            <figcaption><strong>Value projections favored token embeddings.</strong> When each projection could learn which earlier inputs to read, the value projections consistently assigned high weight to the original embeddings.</figcaption>
-          </figure>
-          <figure class="finding">
-            <a class="finding-plot" href="../assets/projects/attention-sink.svg"><img loading="lazy" src="../assets/projects/attention-sink.svg" alt="First-token and median attention at the six full-attention layers"></a>
-            <figcaption><strong>The first token attracted excess attention.</strong> Before adding a learnable sink, several full-attention layers gave the first token more attention than the median visible token.</figcaption>
-          </figure>
-          <div class="finding finding-text">
-            <p><strong>Placement mattered.</strong> Without a learnable sink, simplifying all six full-attention layers reached 0.7240 BPB. Keeping the last layer unchanged raised loss to 0.7246, and simplifying six sliding-window layers instead reached 0.7264.</p>
-          </div>
-          <div class="finding finding-text">
-            <p><strong>The value source mattered.</strong> With the same single-head architecture and training budget, using the current layer input as values reached 0.7251 BPB. Using the original token embeddings reached 0.7240.</p>
-          </div>
-        </div>
-      </section>
-      <section class="project-section">
-        <h2>Blocker</h2>
-        <p>We need at least four H100 GPUs for the larger training run and downstream evaluations.</p>
-      </section>
-      <section class="project-section">
-        <h2>Next step</h2>
-        <p>Repeat the matched-compute comparison with a 1.5B-parameter baseline, then evaluate both models on downstream tasks to see whether the validation-loss gain carries over.</p>
-      </section>
-    </article>
+        </footer>
+      </article>
+      <aside class="project-actions" aria-label="Project actions">
+        <button type="button" class="offer-collab" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion">Apply to join</button>
+        <a class="join-discussion" href="https://discord.com/channels/1580085187927216190/1580434963575218176" target="_blank" rel="noopener noreferrer">Join Discussion ↗</a>
+      </aside>
+    </div>
   </main>
+  <footer class="site-footer">
+    <span>2026 Yulin</span>
+    <svg role="img" aria-label="X" width="16" height="16"><use href="./icons.svg#x"></use></svg>
+  </footer>
 <!-- project-discussion:start -->
   <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title" data-project="single-head" data-application-api="https://yulin-collab.yql6113.workers.dev">
-    <header><div><p class="collab-eyebrow">YULIN COMMUNITY</p><h2 id="discussion-title">Collaborate</h2><p class="collab-project-name">Single-head attention with token embeddings as values</p></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
+    <header><div><p class="collab-eyebrow">YULIN</p><h2 id="discussion-title">Collaborate</h2><p class="collab-project-name">Single-head attention with token embeddings as values</p></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
     <div class="collab-tabs" role="tablist" aria-label="Collaboration options"><button type="button" role="tab" id="single-head-discussion-tab" aria-controls="single-head-discussion-panel" aria-selected="true" data-collab-tab="discussion">Discussion</button><button type="button" role="tab" id="single-head-apply-tab" aria-controls="single-head-apply-panel" aria-selected="false" tabindex="-1" data-collab-tab="apply">Apply to join</button></div>
-    <section class="collab-discussion" role="tabpanel" id="single-head-discussion-panel" aria-labelledby="single-head-discussion-tab" data-collab-panel="discussion"><div><span class="collab-badge">OPEN DISCUSSION</span><h3>Explore the idea together.</h3><p>Ask questions and share ideas with the community. No team application needed.</p></div><a href="https://discord.com/channels/1580085187927216190/1580434963575218176" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a></section>
-    <section class="collab-application" role="tabpanel" id="single-head-apply-panel" aria-labelledby="single-head-apply-tab" data-collab-panel="apply" hidden><h3>Join the project team</h3><p class="collab-description">Owner approval · Private workspace</p>
-      <p data-application-message role="status">Connect Discord to send a short introduction to the project owner.</p>
+    <section class="collab-discussion" role="tabpanel" id="single-head-discussion-panel" aria-labelledby="single-head-discussion-tab" data-collab-panel="discussion">
+      <p>Ask questions and share ideas in the project’s Discord thread.</p>
+      <a href="https://discord.com/channels/1580085187927216190/1580434963575218176" target="_blank" rel="noopener noreferrer">Join Discussion ↗</a>
+    </section>
+    <section class="collab-application" role="tabpanel" id="single-head-apply-panel" aria-labelledby="single-head-apply-tab" data-collab-panel="apply" hidden>
+      <p data-application-message role="status">Connect Discord first to submit</p>
+      <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a> first.</small>
       <button type="button" class="collab-login" data-application-login >Connect Discord</button>
-      <button type="button" class="collab-preview-toggle" data-form-preview aria-expanded="false" aria-controls="single-head-preview" hidden>View form preview <span aria-hidden="true">↓</span></button>
-      <form id="single-head-preview" data-application-form ><fieldset ><legend class="collab-preview-label">Your introduction</legend>
-        <label for="single-head-contribution">What would you like to contribute?</label><textarea id="single-head-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
-        <label for="single-head-experience">Relevant experience or links <span>(optional)</span></label><textarea id="single-head-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
-        <label for="single-head-availability">Time or resources you can offer</label><input id="single-head-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
-        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
-        <button type="submit" class="collab-submit" disabled>Connect Discord first</button>
-      </fieldset></form>
+      <form data-application-form>
+        <fieldset >
+          <label for="single-head-contribution">What would you like to contribute?</label>
+          <textarea id="single-head-contribution" name="contribution" placeholder="An experiment to reproduce, code to improve, or compute to share…" maxlength="800" required></textarea>
+          <label for="single-head-availability">Time or resources you can offer</label>
+          <input id="single-head-availability" name="availability" placeholder="For example, 4 hours a week" maxlength="160" required>
+          <label for="single-head-experience">Relevant experience or links (optional)</label>
+          <textarea id="single-head-experience" name="experience" placeholder="A short introduction or a link to your work" maxlength="800" rows="2"></textarea>
+          <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share my answers privately with the project owner.</label>
+          <button type="submit" class="collab-submit" disabled>Send application</button>
+        </fieldset>
+      </form>
       <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="single-head-answer">Additional information</label><textarea id="single-head-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
     </section>
-    <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
   </dialog>
 <!-- project-discussion:end -->
 </body>
