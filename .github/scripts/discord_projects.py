@@ -102,8 +102,12 @@ def include_catalog(config, site):
             config['projects'].append(project)
             projects[slug] = project
         projects[slug]['status'] = status[1]
+        projects[slug].pop('owner_ref', None)
         if status[1] == 'Ongoing' and '<!-- team-discussion -->' in text and not projects[slug].get('applications_open'):
             projects[slug]['team_requested'] = True
+            owner = re.search(r'<!-- owner-ref:([a-f0-9]{32}) -->', text)
+            if owner:
+                projects[slug]['owner_ref'] = owner[1]
         else:
             projects[slug].pop('team_requested', None)
         if status[1] != 'Ongoing':

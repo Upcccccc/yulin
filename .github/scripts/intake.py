@@ -44,10 +44,14 @@ def build(path, shell):
     check(len(slug) <= 40 and re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', slug), 'Invalid slug')
     data = json.loads(path.read_text())
     check(not set(data) - {'title', 'date', 'status', 'theme', 'authors', 'methods', 'cover', 'question',
-                           'finding', 'steps', 'needs', 'paper', 'code', 'handoff'}, 'Unknown project field')
+                           'finding', 'steps', 'needs', 'paper', 'code', 'handoff', 'owner_ref'}, 'Unknown project field')
     title = plain(data['title'], 100)
     status, theme = data['status'], data['theme']
     check(status in ('Ongoing', 'Published', 'Shelved') and theme in THEMES, 'Unknown status or theme')
+    check(isinstance(data.get('handoff', False), bool), 'Invalid team choice')
+    if 'owner_ref' in data:
+        check(data.get('handoff') and isinstance(data['owner_ref'], str) and
+              re.fullmatch('[a-f0-9]{32}', data['owner_ref']), 'Invalid owner reference')
     created = date.fromisoformat(data['date'])
     check(created <= date.today(), 'Future project date')
     check(isinstance(data['authors'], list) and data['authors'], 'Authors required')
@@ -81,6 +85,8 @@ def build(path, shell):
             needs = f'<section class="collaboration-needs"><h2>Collaboration needs</h2><p>{plain(data["needs"])}</p></section>'
         if data.get('handoff') is True:
             handoff = '<!-- team-discussion -->'
+            if 'owner_ref' in data:
+                handoff += '<!-- owner-ref:' + data['owner_ref'] + ' -->'
     paper = resource('Paper', data.get('paper'))
     code = resource('Code', data.get('code'))
     tag = f'status-tag {status.lower()}">{status}</span>'
