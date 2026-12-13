@@ -102,6 +102,10 @@ def include_catalog(config, site):
             config['projects'].append(project)
             projects[slug] = project
         projects[slug]['status'] = status[1]
+        if status[1] == 'Ongoing' and '<!-- team-discussion -->' in text and not projects[slug].get('applications_open'):
+            projects[slug]['team_requested'] = True
+        else:
+            projects[slug].pop('team_requested', None)
         if status[1] != 'Ongoing':
             projects[slug].pop('applications_open', None)
 
@@ -206,7 +210,7 @@ def render(config, site):
     def assets(text, prefix):
         text = re.sub(r'<link[^>]+href="[.]+/project-discussion.css[^" ]*"[^>]*>\s*', '', text)
         text = re.sub(r'<script[^>]+src="[.]+/project-discussion.js[^" ]*"[^>]*>\s*</script>\s*', '', text)
-        return text.replace('</head>', f'<link rel="stylesheet" href="{prefix}/project-discussion.css?v=14">\n  <script src="{prefix}/project-discussion.js?v=14" defer></script>\n</head>')
+        return text.replace('</head>', f'<link rel="stylesheet" href="{prefix}/project-discussion.css?v=15">\n  <script src="{prefix}/project-discussion.js?v=15" defer></script>\n</head>')
 
     def replace_block(text, block):
         if BEGIN in text:
@@ -219,14 +223,17 @@ def render(config, site):
         panel = bool(status)
         if not panel and 'class="resource-links"' not in text:
             continue
+        pending = False
         if panel:
             text = re.sub(r'<aside class="project-actions"[^>]*>.*?</aside>', PANEL_SLOT, text, flags=re.S)
             # Only an explicit handoff marker adds the invitation. All page data is public.
-            text = re.sub(r'\n          <aside class="team-note">.*?</aside>', '', text, flags=re.S)
+            text = re.sub(r'\n          <aside class="team-note"[^>]*>.*?</aside>', '', text, flags=re.S)
             accepts = bool(application_base and bindings.get(page.stem, {}).get('applications_open'))
-            if status[1] == 'Ongoing' and accepts:
+            binding = bindings.get(page.stem, {})
+            pending = bool(application_base and binding.get('team_requested') and binding.get('thread_id') and not accepts)
+            if status[1] == 'Ongoing' and (accepts or pending):
                 text = text.replace('<!-- team-discussion -->', '<!-- team-discussion -->\n          ' + TEAM_NOTE, 1)
-            if status[1] != 'Ongoing' or not accepts:
+            if status[1] != 'Ongoing' or not (accepts or pending):
                 text = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END) + r'\n?', '', text, flags=re.S)
                 text = re.sub(r'^.*(?:project-discussion\.(?:css|js)|src="\./compute\.js").*\n', '', text, flags=re.M)
                 record = bindings.get(page.stem, {})
@@ -242,7 +249,7 @@ def render(config, site):
         title = html.escape(project.get('title') or html.unescape(re.search(r'<h1>(.*?)</h1>', text, re.S).group(1)))
         thread = project.get('thread_id')
         url = f'https://discord.com/channels/{GUILD}/{thread or FORUM}'
-        ready = bool(application_base and project.get('applications_open'))
+        ready = pending or bool(application_base and project.get('applications_open'))
         endpoint = html.escape(application_base if ready else '')
         discussion_note = 'Ask questions and share ideas in the project’s Discord thread.' if thread else 'Ask questions and share ideas in the community project forum on Discord.'
         anchor = (f'<a class="resource" href="{url}" data-project-discussion aria-haspopup="dialog" '
@@ -287,6 +294,10 @@ def render(config, site):
   </dialog>
 {END}'''
         text = re.sub(r'^.*src="\./compute\.js".*\n', '', text, flags=re.M)
+        if pending:
+            block = block.replace('<dialog id="project-discussion"', f'<dialog data-await-thread="{thread}" id="project-discussion"')
+            text = text.replace('class="offer-collab"', 'class="offer-collab" data-await-team hidden')
+            text = text.replace('class="team-note"', 'class="team-note" data-await-team hidden')
         page.write_text(assets(replace_block(text, block), '..'))
         if legacy_cards:
             dialog_id = 'project-discussion-' + slug

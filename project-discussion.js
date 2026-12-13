@@ -1,4 +1,15 @@
 (() => {
+  // Only a verified, project-specific private workspace can enable a new team's form.
+  const pending = document.querySelector('dialog[data-await-thread]');
+  if (pending) {
+    fetch(pending.dataset.applicationApi + '/availability/' + encodeURIComponent(pending.dataset.project),
+      {credentials:'omit',referrerPolicy:'no-referrer'})
+      .then(response => response.ok ? response.json() : null)
+      .then(status => {
+        if (status?.discussion !== pending.dataset.awaitThread) return;
+        document.querySelectorAll('[data-await-team]').forEach(element => { element.hidden=false; });
+      }).catch(() => {}); // Leave the public discussion available during outages.
+  }
   const states = new Map();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const labels = {pending:'Waiting for the project owner to review your application.',needs_info:'The owner has requested more information.',grant_pending:'Approved. Private channel access is being set up.',approved:'You have joined the project team.',rejected:'Your application was declined.',revoke_pending:'Your workspace access is being removed.',revoked:'Your project membership has ended.'};
