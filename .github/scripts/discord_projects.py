@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 GUILD = '1580085187927216190'
 FORUM = '1580420773393469542'
 BOT = '1580718494947999784'
-SITE_URL = 'https://upcccccc.github.io/journey-to-the-west/'
+SITE_URL = 'https://upcccccc.github.io/yulin/'
 BEGIN = '<!-- project-discussion:start -->'
 END = '<!-- project-discussion:end -->'
 

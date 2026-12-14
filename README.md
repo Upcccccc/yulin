@@ -1,8 +1,8 @@
-# Nimbus Community
+# Yulin 玉林
 
-Shared compute. Open research.
+The open ML research community.
 
-Website: https://upcccccc.github.io/journey-to-the-west/
+Website: https://upcccccc.github.io/yulin/
 
 This repository contains only the published static website. Development documents and source history are maintained separately. Research results are snapshots with limitations described on their respective pages.
 

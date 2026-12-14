@@ -30,7 +30,7 @@ Show the researcher the summary, attribution, quantitative claims, missing evide
 
 ## Submission
 
-Public community repository: https://github.com/Upcccccc/journey-to-the-west . The website's private development repository is not the contributor destination.
+Public community repository: https://github.com/Upcccccc/yulin . The website's private development repository is not the contributor destination.
 
 For a request only to draft, stop with the files and missing inputs. If the user explicitly asks to submit, inspect the repository's current contribution guide first and use the authenticated user's authorized GitHub tools to open or update one draft PR. Default content destination, when accepted by that guide: `content/workstreams/<id>/`. Reuse an existing submission PR rather than opening duplicates. If authentication/write access is unavailable, deliver the draft and the public issue link; do not claim a PR was opened.
 

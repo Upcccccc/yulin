@@ -17,7 +17,7 @@ For example, given the Looping data, use “Dropout early in training” and “
 
 ## Prepare one submission
 
-Target the public [community repository](https://github.com/Upcccccc/journey-to-the-west). Read its current CONTRIBUTING.md. For a new project, use a unique lowercase hyphenated slug up to 40 characters. For updates, reuse the existing submission and PR when possible. If projects/{slug}.html was hand-authored, edit that page and the matching listing directly. Never take over an existing slug.
+Target the public [community repository](https://github.com/Upcccccc/yulin). Read its current CONTRIBUTING.md. For a new project, use a unique lowercase hyphenated slug up to 40 characters. For updates, reuse the existing submission and PR when possible. If projects/{slug}.html was hand-authored, edit that page and the matching listing directly. Never take over an existing slug.
 
 For a new project create content/workstreams/{slug}/project.json and the approved local images it references. The slug comes from the folder. This is the complete shape of an example. Replace every sample value. Omit optional fields when unsupported.
 

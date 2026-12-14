@@ -1,6 +1,6 @@
 # Share a project on Yulin
 
-Use **Submit Project** on the [site](https://upcccccc.github.io/journey-to-the-west/) and paste the starter prompt into your coding assistant. You can also follow the [submission guide and example](skills/nimbus-submit-project/SKILL.md) yourself.
+Use **Submit Project** on the [site](https://upcccccc.github.io/yulin/) and paste the starter prompt into your coding assistant. You can also follow the [submission guide and example](skills/nimbus-submit-project/SKILL.md) yourself.
 
 1. Put one project.json and the public figures it references in `content/workstreams/<slug>/`. Use the original author order. Include only public material. Include evidence and figure attribution in the PR.
 2. Preview in a disposable copy with `python3 .github/scripts/intake.py --site .` and `python3 .github/scripts/discord_projects.py --site . --check --render`. Do not include generated pages or bot configuration in the submission.

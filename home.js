@@ -24,7 +24,7 @@ function proposal(kind = 'workstream') {
   const content = document.createElement('div');
   const intro = document.createElement('p'); intro.textContent = 'Start with one question, the closest existing work, one experiment that could answer it, and what help you need. Maintainers review submissions before they appear on the website.';
   const links = document.createElement('div'); links.className = 'actions';
-  for (const [label, href] of [['Prepare with the Skill', './contribute.html'], ['Propose on GitHub', 'https://github.com/Upcccccc/journey-to-the-west/issues/new?title=%5BWorkstream%5D%20'], ['Discuss on Discord', 'https://discord.gg/5Fk3XsjWY']]) { const a = document.createElement('a'); a.textContent = label; a.href = href; a.className = 'text-link'; links.append(a); }
+  for (const [label, href] of [['Prepare with the Skill', './contribute.html'], ['Propose on GitHub', 'https://github.com/Upcccccc/yulin/issues/new?title=%5BWorkstream%5D%20'], ['Discuss on Discord', 'https://discord.gg/5Fk3XsjWY']]) { const a = document.createElement('a'); a.textContent = label; a.href = href; a.className = 'text-link'; links.append(a); }
   content.append(intro, links); showDialog('Propose a workstream', content);
 }
 $('#evaluation')?.addEventListener('click', () => proposal('evaluation'));
