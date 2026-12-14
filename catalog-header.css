@@ -215,21 +215,83 @@ body > .skip:focus { z-index: 6; }
 }
 .catalog-bar a[aria-current="page"]:not(.submit-project) { text-decoration: underline; text-underline-offset: 4px; }
 
-#submission-guide { width:min(560px, 92vw); max-height:90dvh; box-sizing:border-box; overflow:auto; padding:clamp(20px,4vw,34px); border:1px solid #d4dacd; border-radius:18px; background:#fffefa; color:#233b2d; font:15px/1.5 'DM Sans',sans-serif; }
-#submission-guide::backdrop { background:rgb(22 36 27 / 46%); }
-#submission-guide h2 { font:32px/1.1 var(--serif, Georgia, serif); margin:0 36px 10px 0; letter-spacing:-.035em; }
-#submission-guide ol { padding-left:22px; margin:18px 0; }
-#submission-guide li { padding:4px 0; }
-#submission-guide button { font:inherit; cursor:pointer; }
-#submission-guide .dismiss { float:right; background:none; color:inherit; font-size:25px; border:none; width:36px; line-height:1.3; }
-#submission-guide .copy-prompt { background:#234a33; color:white; padding:12px; width:100%; border:0; border-radius:9px; }
-#submission-guide .copy-prompt:hover { background:#143724; }
-
-#submission-guide .team-options {display:grid;gap:10px;padding:14px 0;margin:12px 0 18px;border-block:1px solid #d6ddd5}
-#submission-guide .team-options [hidden], #owner-state:empty {display:none}
-#submission-guide .team-options label {display:flex;align-items:center;gap:10px;font-size:15px}
-#submission-guide .team-options :is(select,input:not([type=checkbox]),button) {background:#fff;border:1px solid #afbeb3;padding:7px 10px;color:#193d30;border-radius:7px;font:inherit;min-width:0}
-#submission-guide .team-options :is(select,input:not([type=checkbox])) {flex:1}
-#submission-guide .team-options button {margin-top:10px}
-#submission-guide .team-options :is(small,p) {font-size:14px;line-height:1.5;color:#42574b}
-#submission-guide .copy-prompt:disabled {opacity:.55;cursor:default}
+#submission-guide {
+  --pine:#153d36;
+  --rule:#d5dfd6;
+  width:min(520px,94vw); max-width:none; max-height:94dvh; margin:auto;
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#8ea29655 transparent;
+  padding:clamp(20px,3.5vw,32px); border:0; border-radius:22px;
+  box-shadow:0 30px 110px #0b201e44; color:#192f27; background:#fbfbf7;
+  font:15px/1.45 'DM Sans',sans-serif; text-align:left;
+}
+#submission-guide, #submission-guide * { box-sizing:border-box; }
+#submission-guide [hidden], #owner-state:empty { display:none; }
+#submission-guide::backdrop { background:#0a211c80; backdrop-filter:blur(6px); }
+#submission-guide svg { fill:none; width:19px; height:19px; flex:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7; }
+#submission-guide h2 { font:400 35px/1.12 'STIX Two Text',Georgia,serif; margin:0 32px 6px 0; letter-spacing:-.04em; }
+#submission-guide :is(h3,label,legend) { display:block; color:#192f27; font:600 15px/1.45 'DM Sans',sans-serif; padding:0; margin:0; }
+#submission-guide p { font:14px/1.48 'DM Sans',sans-serif; color:#506359; margin:0; }
+#submission-guide :is(button,input,label,summary) { font-family:inherit; cursor:pointer; }
+#submission-guide :focus-visible { outline:2px solid #608371; outline-offset:3px; }
+#submission-guide .dismiss {
+  display:grid; place-items:center; padding:0; position:absolute; top:22px; right:22px; width:36px;
+  height:36px; border:1px solid var(--rule); border-radius:50%; color:inherit; background:#fff;
+}
+#submission-guide .dismiss:hover { background:#edf1ea; }
+#draft-settings { margin:20px 0 0; }
+#draft-settings :is(input:not([type]),textarea) {
+  width:100%; padding:11px 14px; margin-top:7px; cursor:text; font-size:16px; line-height:1.4;
+  background:white; color:#192f27; border:1px solid #ccd7d0; outline:0; border-radius:11px;
+}
+#draft-settings :is(input:not([type]),textarea):focus { border-color:#789987; box-shadow:0 0 0 3px #315b4910; }
+#draft-settings fieldset { border:none; padding:0; margin:17px 0 20px; min-width:0; }
+.status-choice { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:7px; }
+#submission-guide .status-choice label {
+  position:relative; display:flex; align-items:center; gap:9px; padding:13px 14px;
+  border:1px solid var(--rule); background:#fff; border-radius:12px; color:#4e625a; font-weight:400;
+}
+.status-choice input { position:absolute; inset:0; opacity:0; margin:0; width:100%; height:100%; }
+.status-choice label::after { content:''; margin-left:auto; width:12px; height:12px; border-radius:50%; border:1px solid #aebbb5; }
+#submission-guide .status-choice label:hover { border-color:#85988d; }
+#submission-guide .status-choice label:has(:checked) { background:#e9f0e9; border-color:#517466; color:#184936; }
+.status-choice label:has(:checked)::after { background:#205d46; box-shadow:inset 0 0 0 3px #fff; border-color:#205d46; }
+.status-choice label:has(:focus-visible) { outline:2px solid #608371; outline-offset:2px; }
+.channel-options { padding-top:18px; border-top:1px solid var(--rule); }
+#submission-guide .channel-options p { margin:3px 0 9px; }
+#submission-guide .channel-row, .channel-row .included { display:flex; align-items:center; gap:10px; min-height:39px; font-size:15px; font-weight:400; }
+#submission-guide .channel-row svg { color:#48685c; }
+#submission-guide .included { margin-left:auto; gap:4px; font-size:13px; color:#345d50; }
+#submission-guide .included svg { width:16px; }
+#request-team { appearance:none; padding:0; margin:0 0 0 auto; width:40px; height:24px; background:#b8c3be; border:0; border-radius:20px; }
+#request-team:checked { background:#216048; }
+#request-team::before { content:''; display:block; margin:3px; width:18px; height:18px; border-radius:50%; background:white; box-shadow:0 1px 4px #16261b30; }
+#request-team:checked::before { transform:translateX(16px); }
+#submission-guide #team-description, #submission-guide #owner-state { margin:3px 0 0 29px; font-size:13px; }
+#submission-guide #owner-state { color:#216048; }
+#owner-fallback { margin:8px 0 0 29px; font-size:13px; }
+#owner-fallback summary { color:#315a49; text-decoration:underline; text-underline-offset:3px; }
+#submission-guide .draft-action {
+  display:flex; align-items:center; justify-content:center; gap:9px; background:var(--pine); color:white;
+  border:0; border-radius:12px; font:600 15px/1.5 'DM Sans',sans-serif; padding:12px; margin:22px 0 0; width:100%;
+}
+#submission-guide .draft-action:hover { background:#235849; }
+#submission-guide .draft-action:disabled { opacity:.7; cursor:wait; }
+#submission-guide .draft-next { font-size:13px; margin:10px auto 0; text-align:center; text-wrap:balance; }
+@media(max-width:520px) {
+  #submission-guide .dismiss { top:16px; right:16px; }
+  #submission-guide h2 { font-size:29px; }
+  #submission-guide .status-choice label { gap:6px; padding:12px 9px; font-size:14px; }
+  #submission-guide .channel-row { font-size:14px; gap:7px; }
+}
+@media(max-width:360px) {
+  #submission-guide .status-choice label::after { display:none; }
+  #submission-guide .status-choice label:has(:checked)::after { display:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #submission-guide[open], #submission-guide #team-fields:not([hidden]) { animation:guide-in .22s ease-out; }
+  #submission-guide :is(label,input,button,svg), #request-team::before { transition:transform .2s, background .2s, box-shadow .2s, border-color .2s; }
+  #submission-guide .dismiss:hover svg { transform:rotate(90deg); }
+  #submission-guide .draft-action:hover { transform:translateY(-1px); }
+  #submission-guide .draft-action:active { transform:scale(.99); }
+  @keyframes guide-in { from { opacity:0; transform:translateY(6px); } }
+}

@@ -1,0 +1,60 @@
+:root { --navbar:78px; --content:min(89%,1152px); }
+body { display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
+body > main { flex:1 0 auto; }
+.mast { color:#fff; }
+.mast nav,.mast a,.mast-links,.site-footer { display:flex; align-items:center; }
+.mast nav {
+  width:var(--content); margin:auto; height:var(--navbar); gap:40px;
+  border-bottom:1px solid #fffff524; font:14px/1.45 'DM Sans',sans-serif;
+}
+.mast a { text-decoration:none; color:inherit; min-height:40px; }
+.mast .brand { font:600 32px/1 'STIX Two Text',Georgia,serif; gap:9px; letter-spacing:-1.6px; }
+.brand img { width:38px; height:38px; }
+.brand span { color:#ffdf90; font:16px Georgia,serif; letter-spacing:.08em; }
+.mast-links { margin-left:auto; gap:32px; color:#f4f4ee; text-shadow:0 1px 5px #031919; }
+.mast-links a { position:relative; gap:4px; }
+.mast-links a[aria-current] { text-shadow:0 1px 5px #031919,.4px 0 currentColor; }
+.mast-links a::after { content:""; position:absolute; inset:auto 0 1px; height:2px; background:#ffdf90; transform:scaleX(0); }
+.mast-links :is(a[aria-current],a:hover,a:focus-visible)::after { transform:scaleX(1); }
+.mast-links a:hover { color:#ffe4a7; }
+.mast a:focus-visible { outline:2px solid #ffdf90; outline-offset:4px; }
+.mast .submit-project {
+  gap:8px; min-height:42px; padding:10px 17px; font-weight:600; border-radius:40px;
+  background:#fffbec; color:#142c26; box-shadow:0 3px 14px #051c1817;
+}
+.mast .submit-project:hover { background:#ffe4a7; }
+.mast svg { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+body > .site-footer {
+  width:var(--content); margin-inline:auto; justify-content:space-between; font:13px/1.5 'DM Sans',sans-serif;
+  color:#52655c; border-top:1px solid #dce1d9; padding:23px 0; background:none;
+}
+.site-footer a { color:inherit; text-decoration:none; padding:6px 0; }
+.site-footer a:hover { color:#153d36; text-decoration:underline; text-underline-offset:4px; }
+@media(max-height:870px) and (min-width:1081px){ :root{--navbar:66px} }
+@media(max-width:1080px){ :root{--navbar:70px} }
+@media(max-width:850px){ .mast nav { gap:25px; } .mast-links { gap:19px; } }
+@media(max-width:710px){
+  :root { --navbar:60px; --content:92%; }
+  .mast nav { gap:14px; font-size:13px; }
+  .mast .brand { font-size:26px; gap:6px; }
+  .brand img { width:29px; height:29px; }
+  .mast .brand span,.mast .discord { display:none; }
+  .mast-links { gap:13px; }
+  .mast .submit-project { min-height:38px; padding:8px 11px; gap:5px; }
+}
+@media(max-width:405px){
+  .mast nav,.mast-links { gap:10px; }
+  .mast .submit-project { padding:8px 9px; }
+  .mast .submit-project svg { display:none; }
+}
+@media(max-width:355px){ .mast .brand { font-size:0; gap:0; } }
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none; }
+}
+@media(prefers-reduced-motion:no-preference){
+  .mast nav { view-transition-name:yulin-nav; }
+  ::view-transition-group(*) { animation-duration:.2s; }
+  .mast a,.mast-links a::after,.mast svg { transition:transform .2s,color .2s,background .2s; }
+  .mast .submit-project:hover { transform:translateY(-1px); }
+  .mast .discord:hover svg { transform:translate(2px,-2px); }
+}

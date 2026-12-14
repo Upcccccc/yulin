@@ -31,12 +31,11 @@ def resource(kind, url):
     return f'<a class="resource {kind.lower()}" target="_blank" rel="noopener noreferrer" href="{plain(url)}">{kind}</a>'
 
 
-def byline(names, slug):
+def byline(names):
     visible = ', '.join(names[:3])
     if len(names) > 3:
         visible += f' <span class="more-authors">+{len(names)-3}</span>'
-    return (f'<a class="byline" href="./projects/{slug}.html#authors" '
-            f'aria-label="All authors: {", ".join(names)}">{visible}</a>')
+    return f'<span class="byline" title="All authors: {", ".join(names)}">{visible}</span>'
 
 
 def build(path, shell):
@@ -90,12 +89,18 @@ def build(path, shell):
     paper = resource('Paper', data.get('paper'))
     code = resource('Code', data.get('code'))
     tag = f'status-tag {status.lower()}">{status}</span>'
+    ask = ''
+    if needs:
+        compute = ' data-compute' if re.search(r'\b(?:compute|GPUs?|H100s?)\b', data['needs'], re.I) else ''
+        ask = f'<button class="ask"{compute} data-need="{plain(data["needs"])}">Project needs</button>'
     card = f'''<li data-created="{created}" data-methods="{methods}" data-authors="{', '.join(names)}">
-            <a class="listing" href="./projects/{slug}.html">
+            <a class="listing" href="./projects/{slug}.html" aria-labelledby="title-{slug}">
               <span class="cover">{cover}</span>
-              <span class="listing-name">{title}</span>
+              <span class="listing-name" id="title-{slug}">{title}</span>
+              <span class="listing-credit"><span class="listing-status {tag}{byline(names)}</span>
+              <span class="summary">{question}</span>
             </a>
-            <div class="listing-credit"><span class="listing-status {tag}{byline(names, slug)}</div>
+            <div class="actions">{paper}{ask}</div>
           </li>'''
     page = shell.replace('YULIN_TITLE', title).replace('YULIN_BODY', f'''{MARK}
     <header class="project-heading">

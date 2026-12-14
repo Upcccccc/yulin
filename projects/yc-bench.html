@@ -2,45 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation:auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>YC-Bench — Yulin 玉林</title>
   <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../homepage.css?v=2">
-  <link rel="stylesheet" href="../catalog.css?v=8">
-  <link rel="stylesheet" href="./detail.css">
-  <script src="./timeline.js" defer></script>
-  <link rel="stylesheet" href="../footer.css">
-  <script src="../submit-project.js?v=8" defer></script>
-  <script src="../catalog.js" defer></script>
+  <link rel="stylesheet" href="../catalog.css?v=9">
+  <link rel="stylesheet" href="./detail.css?v=2">
+  <script src="./timeline.js?v=2" defer></script>
+  <script src="../submit-project.js?v=9" defer></script>
+  <link rel="stylesheet" href="../reading.css">
+  <link rel="stylesheet" href="../shell.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to project</a>
-  <header class="catalog-header">
-    <div class="catalog-bar">
-      <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
-      <nav aria-label="Main navigation">
-        <a href="../">Home</a>
-        <a href="../team.html">Team</a>
-        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a class="submit-project" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
-      </nav>
-    </div>
-    <form id="project-search" class="catalog-search" action="../" method="get" role="search" aria-label="Filter projects" autocomplete="off">
-      <div class="filter-field">
-        <label for="method">Method</label>
-        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
-        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
-        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
+  <header class="mast">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <div class="mast-links">
+        <a class="projects" href="../">Projects</a>
+        <a class="team" href="../team.html">Team</a>
+        <a class="discord" href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
-      <div class="filter-field">
-        <label for="status">Status</label>
-        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
-        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
-        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
-      </div>
-      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
-      <button class="search-button" type="submit" aria-label="Search Projects"><img src="../assets/search.svg" alt="" width="19" height="19"></button>
-    </form>
+      <a class="submit-project" id="submit" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Submit project</a>
+    </nav>
   </header>
   <main id="main" class="project-page">
     <header class="project-heading">
@@ -64,26 +49,69 @@
           <ol>
             <li>
               <details open>
-                <summary><span class="step-title">Choose contracts and staff</span></summary>
+                <summary><span class="step-title">Eight models went bankrupt</span></summary>
                 <div class="step-body">
-                  <p>Agents inspect contracts, assign employees and pay wages as the clock advances. Some clients increase the workload after a contract is accepted. The agent can learn whom to avoid by tracking earlier jobs.</p>
+                  <p>Each model ran a startup three times, starting with eight employees and $200,000 each time. Eight of the twelve models ran out of cash at least once.</p>
+                  <div class="evidence">
+                    <table>
+                      <caption>Bankruptcies across three runs · <a href="https://arxiv.org/html/2604.01212v1#A6.T4">Counts from Table 4 in the paper</a></caption>
+                      <thead><tr><th scope="col">Runs ending in bankruptcy</th><th scope="col">Number of models</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">None</th><td>4</td></tr>
+                        <tr><th scope="row">One</th><td>2</td></tr>
+                        <tr><th scope="row">Two</th><td>6</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </details>
             </li>
             <li>
               <details>
-                <summary><span class="step-title">Compare final funds</span></summary>
+                <summary><span class="step-title">Three consistently turned a profit</span></summary>
                 <div class="step-body">
-                  <p>Claude Opus 4.6, GLM-5 and GPT-5.4 each finished above the starting balance on all three seeds. Comparing trajectories shows when the models began to pull ahead or ran out of cash.</p>
-                  <figure class="timeline-figure"><img src="../assets/projects/yc-bench-funds.png" loading="lazy" alt="Startup funds over one simulated year for twelve models, averaged across three seeds"><figcaption>Figure 2 from He et al.</figcaption></figure>
+                  <p>The authors ran each of 12 models three times. Only three finished above the starting cash in every run. Claude Opus 4.6 led on average with $1.27 million, followed by GLM-5 with $1.21 million.</p>
+                  <figure class="timeline-figure">
+                    <img src="../assets/projects/yc-bench-funds.png" loading="lazy" alt="Cash balances over one simulated year, averaged across three runs per model.">
+                    <figcaption><a href="https://arxiv.org/html/2604.01212v1#S2.F2">Figure 2 in the paper</a></figcaption>
+                  </figure>
                 </div>
               </details>
             </li>
             <li>
               <details>
-                <summary><span class="step-title">Check decisions against notes</span></summary>
+                <summary><span class="step-title">GPT-5.4 wrote notes most frequently</span></summary>
                 <div class="step-body">
-                  <p>In one run, Claude Sonnet 4.6 wrote down a rule to take one task at a time. On the next turn it accepted four without inspecting them. The scratchpad preserved the plan, but the agent still overcommitted its staff.</p>
+                  <p>The models could write notes for later turns. Among the three consistently profitable models, GPT-5.4 wrote notes about four times as often as GLM-5.</p>
+                  <div class="evidence">
+                    <table>
+                      <caption>Notes written per 100 turns, three-run average · <a href="https://arxiv.org/html/2604.01212v1#A4.T3">Table 3 in the paper</a></caption>
+                      <thead><tr><th scope="col">Model</th><th scope="col">Writes</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">GPT-5.4</th><td>10.6</td></tr>
+                        <tr><th scope="row">Claude Opus 4.6</th><td>5.6</td></tr>
+                        <tr><th scope="row">GLM-5</th><td>2.7</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">GLM-5 cost one-eleventh as much</span></summary>
+                <div class="step-body">
+                  <p>The two highest-earning models had similar simulated balances but very different real costs. Calling GLM-5 cost about one-eleventh as much as calling Opus per run.</p>
+                  <div class="evidence">
+                    <table>
+                      <caption>Average cost of model calls per simulated year · <a href="https://arxiv.org/html/2604.01212v1#A6.T4">Table 4 in the paper</a></caption>
+                      <thead><tr><th scope="col">Model</th><th scope="col">Cost per run</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Claude Opus 4.6</th><td>$86.07</td></tr>
+                        <tr><th scope="row">GLM-5</th><td>$7.62</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </details>
             </li>
@@ -111,9 +139,6 @@
       </aside>
     </div>
   </main>
-  <footer class="site-footer">
-    <span>2026 Yulin</span>
-    <svg role="img" aria-label="X" width="16" height="16"><use href="./icons.svg#x"></use></svg>
-  </footer>
+  <footer class="site-footer"><span>© 2026 Yulin 玉林</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

@@ -1,0 +1,44 @@
+* { box-sizing:border-box; }
+body { margin:0; background:#f9f9f5; color:#172e26; font:15px/1.55 'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; }
+body:has(dialog[open]) { overflow:hidden; }
+.skip { position:absolute; top:-100px; padding:8px; background:white; }
+.skip:focus { top:0; }
+a { color:inherit; text-decoration:none; }
+.team-intro {
+  margin:calc(-1 * var(--navbar)) 0 0;
+  padding:calc(var(--navbar) + 32px) calc((100% - var(--content)) / 2) 40px;
+  background:linear-gradient(90deg,#102b29 3%,#102b29db 28%,#102b2999 44%,transparent 72%),
+    linear-gradient(#0a211eef,#1026208a var(--navbar),transparent 73%),url('./assets/yulin-street.webp') center 51% / cover;
+}
+.team-intro p { margin:12px 0 0; max-width:min(49%,520px); color:#fffdf5; font-size:clamp(15px,1.2vw,17px); text-wrap:pretty; text-shadow:0 1px 5px #0d1b19a8; }
+.team-intro h1 { margin:0; color:#fffdf5; font:400 clamp(49px,5.5vw,76px)/1 'STIX Two Text',Georgia,serif; letter-spacing:-.048em;
+}
+.mast { position:relative; }
+.team-page em { color:#ffdf90; font:italic .94em Georgia,serif; letter-spacing:-.067em; }
+.team-grid { width:var(--content); margin:clamp(28px,3vw,42px) auto 64px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.4vw,36px); }
+.person-card { display:flex; flex-direction:column; }
+.portrait { display:block; aspect-ratio:1.15; border-radius:15px; overflow:hidden; background:#e6e9df; }
+.person-photo { display:block; width:100%; height:100%; object-fit:cover; }
+.person-card h2 { margin:19px 0 6px; font:400 clamp(24px,2.5vw,34px)/1.1 'STIX Two Text',Georgia,serif; letter-spacing:-.04em; }
+.person-card p { margin:0 0 20px; font-size:clamp(14px,1.18vw,16px); color:#475c53; }
+.person-links { display:flex; gap:15px; align-items:center; flex-wrap:wrap; font-size:14px; margin-top:auto; padding-top:12px; border-top:1px solid #dce1d9; }
+.person-links a { display:inline-flex; gap:5px; align-items:center; padding:6px 0; }
+.person-links a:last-child { margin-left:auto; font-weight:600; color:#156147; }
+.person-links a:hover,.person-card h2 a:hover { color:#187355; }
+.person-links span { font-size:16px; }
+@media(prefers-reduced-motion:no-preference){
+  .person-photo { transition:transform .52s cubic-bezier(.2,.7,.2,1); }
+  .person-links span,.person-card a { transition:color .2s,transform .22s; }
+  .person-card:has(.portrait:hover,h2 a:hover,.person-links a:last-child:hover,:focus-visible) img { transform:scale(1.035); }
+  .person-links a:hover span { transform:translate(2px,-2px); }
+  .person-links a:last-child:hover span { transform:translateX(4px); }
+}
+@media(max-width:940px){ .person-links { gap:8px; font-size:13px; } .person-links a { gap:2px; } }
+@media(max-width:780px){
+  .team-grid { grid-template-columns:1fr; gap:38px; max-width:490px; }
+  .team-intro { padding-block:calc(var(--navbar) + 28px) 30px; background-position:58% 50%; background-image:linear-gradient(#0d2422cf,transparent 40%,#0d2422a3),linear-gradient(90deg,#102b29eb,#102b29ad 45%,#102b2930),url('./assets/yulin-street.webp'); }
+  .team-intro p { max-width:min(90%,400px); font-size:14px; }
+  .person-card h2 { font-size:30px; }
+  .person-card p { font-size:15px; margin-bottom:15px; }
+  .person-links { gap:16px; font-size:14px; }
+}

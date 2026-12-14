@@ -2,47 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation:auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Random Dropout in Looped LMs — Yulin 玉林</title>
   <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../homepage.css?v=2">
-  <link rel="stylesheet" href="../catalog.css?v=8">
-  <link rel="stylesheet" href="./detail.css">
-  <script src="./timeline.js" defer></script>
-  <script src="../submit-project.js?v=8" defer></script>
-<link rel="stylesheet" href="../footer.css">
-  <script src="../catalog.js" defer></script>
-<link rel="stylesheet" href="../project-discussion.css?v=15">
-  <script src="../project-discussion.js?v=15" defer></script>
+  <link rel="stylesheet" href="../catalog.css?v=9">
+  <link rel="stylesheet" href="./detail.css?v=2">
+  <script src="./timeline.js?v=2" defer></script>
+  <script src="../submit-project.js?v=9" defer></script>
+  <link rel="stylesheet" href="../reading.css">
+  <link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../project-discussion.css?v=17">
+  <script src="../project-discussion.js?v=18" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to project</a>
-  <header class="catalog-header">
-    <div class="catalog-bar">
-      <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
-      <nav aria-label="Main navigation">
-        <a href="../">Home</a>
-        <a href="../team.html">Team</a>
-        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a class="submit-project" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
-      </nav>
-    </div>
-    <form id="project-search" class="catalog-search" action="../" method="get" role="search" aria-label="Filter projects" autocomplete="off">
-      <div class="filter-field">
-        <label for="method">Method</label>
-        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
-        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
-        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
+  <header class="mast">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <div class="mast-links">
+        <a class="projects" href="../">Projects</a>
+        <a class="team" href="../team.html">Team</a>
+        <a class="discord" href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
-      <div class="filter-field">
-        <label for="status">Status</label>
-        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
-        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
-        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
-      </div>
-      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
-      <button class="search-button" type="submit" aria-label="Search Projects"><img src="../assets/search.svg" alt="" width="19" height="19"></button>
-    </form>
+      <a class="submit-project" id="submit" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Submit project</a>
+    </nav>
   </header>
   <main id="main" class="project-page">
     <header class="project-heading">
@@ -69,39 +54,84 @@
         <section class="research-thread" aria-labelledby="timeline">
           <div class="journey-head"><h2 id="timeline">Project details</h2><button type="button" data-expand-all hidden>Expand all</button></div>
           <ol>
-          <li>
-            <details open>
-              <summary><span class="step-title">Early dropout lowered validation loss</span></summary>
-              <div class="step-body">
-                <p>At the same training compute, loss fell from 0.7760 to 0.7689 bits per byte (BPB). Both models used all layers at evaluation. Cheaper updates let the dropout model train on about 15% more tokens.</p>
-                <figure class="timeline-figure"><img src="../assets/looping-comparison.png" loading="lazy" alt="Audited comparison of full looping, random regional selection and learned regional selection, with training progress and final validation BPB."></figure>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="step-title">Random pairs beat learned pairs</span></summary>
-              <div class="step-body">
-                <p>With the same two-of-four rule in each group of middle layers, learning which pair to keep reached 0.7697 BPB. Drawing pairs at random reached 0.7689 in the paired run.</p>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="step-title">Per-token selection raised loss</span></summary>
-              <div class="step-body">
-                <p>Choosing 12 layers per token reached 0.7812 BPB, or 0.7822 with a penalty for uneven use. This implementation still computed every layer before masking.</p>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="step-title">Next step</span></summary>
-              <div class="step-body">
-                <p>Compare dropping layers during the first 40% of training with dropping them throughout. Evaluate both runs with all layers active. Then test whether sampling eight of the sixteen middle layers freely works as well as keeping two in each group of four.</p>
-              </div>
-            </details>
-          </li>
+            <li>
+              <details open>
+                <summary><span class="step-title">Skip some layers early</span></summary>
+                <div class="step-body">
+                  <p>The same stack of 24 layers runs four times. During the first 943 training updates, the model skips half of the middle layers on each pass. It uses every layer for the rest of training and for every evaluation.</p>
+                  <div class="evidence">
+                    <table>
+                      <caption>Layers used on each pass · <a href="../experiments.json">Authors’ run records</a></caption>
+                      <thead><tr><th scope="col">Phase</th><th scope="col">First and last four</th><th scope="col">Middle sixteen</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">First 943 updates</th><td>All eight</td><td>Two of every four</td></tr>
+                        <tr><th scope="row">Final 1,415 updates</th><td>All eight</td><td>All sixteen</td></tr>
+                        <tr><th scope="row">Evaluation</th><td>All eight</td><td>All sixteen</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Compare at the same compute</span></summary>
+                <div class="step-body">
+                  <p>Skipping layers made early updates cheaper. The model trained on about 15% more text within the same estimated compute budget and predicted held-out text better. This single run combines both changes.</p>
+                  <figure class="timeline-figure">
+                    <img src="../assets/looping-comparison.png" loading="lazy" alt="Training progress and final loss for full training, random selection and learned selection.">
+                    <figcaption><a href="../looping.html">Authors’ training comparison</a></figcaption>
+                  </figure>
+                  <div class="evidence">
+                    <table>
+                      <caption>Lower loss means better predictions · <a href="../experiments.json">Authors’ run records</a></caption>
+                      <thead><tr><th scope="col">Training method</th><th scope="col">Updates</th><th scope="col">Loss (bits/byte)</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Use all layers</th><td>2,049</td><td>0.7760</td></tr>
+                        <tr><th scope="row">Skip random pairs early</th><td>2,358</td><td>0.7689</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Learn which pairs to keep</span></summary>
+                <div class="step-body">
+                  <p>The authors repeated the same schedule and let the model learn which two layers to keep in each group of four. Random pairs had slightly lower loss in this comparison.</p>
+                  <div class="evidence">
+                    <table>
+                      <caption>Same number of updates and active layers · <a href="../experiments.json">Authors’ run records</a></caption>
+                      <thead><tr><th scope="col">Pair selection</th><th scope="col">Loss (bits/byte)</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Random</th><td>0.7689</td></tr>
+                        <tr><th scope="row">Learned</th><td>0.7697</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Try choosing layers per token</span></summary>
+                <div class="step-body">
+                  <p>A different model picked 12 of the 24 layers separately for each token. It still computed every layer before filtering the outputs. Neither version improved on the full model.</p>
+                  <div class="evidence">
+                    <table>
+                      <caption>Loss on held-out text · <a href="../experiments.json">Authors’ run records</a></caption>
+                      <thead><tr><th scope="col">Layer rule</th><th scope="col">Loss (bits/byte)</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">All 24 layers</th><td>0.7760</td></tr>
+                        <tr><th scope="row">Pick 12 per token</th><td>0.7812</td></tr>
+                        <tr><th scope="row">Also encourage equal use</th><td>0.7822</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </li>
           </ol>
           <!-- team-discussion -->
           <aside class="team-note">
@@ -131,22 +161,26 @@
       </aside>
     </div>
   </main>
-  <footer class="site-footer">
-    <span>2026 Yulin</span>
-    <svg role="img" aria-label="X" width="16" height="16"><use href="./icons.svg#x"></use></svg>
-  </footer>
+  <footer class="site-footer"><span>© 2026 Yulin 玉林</span><a href="#top">Back to top ↑</a></footer>
 <!-- project-discussion:start -->
   <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title" data-project="looping" data-application-api="https://yulin-collab.yql6113.workers.dev">
-    <header><div><p class="collab-eyebrow">YULIN</p><h2 id="discussion-title">Collaborate</h2><p class="collab-project-name">Random dropout in looped LMs</p></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
+    <header><div><h2 id="discussion-title">Random dropout in looped LMs</h2></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
     <div class="collab-tabs" role="tablist" aria-label="Collaboration options"><button type="button" role="tab" id="looping-discussion-tab" aria-controls="looping-discussion-panel" aria-selected="true" data-collab-tab="discussion">Discussion</button><button type="button" role="tab" id="looping-apply-tab" aria-controls="looping-apply-panel" aria-selected="false" tabindex="-1" data-collab-tab="apply">Apply to join</button></div>
     <section class="collab-discussion" role="tabpanel" id="looping-discussion-panel" aria-labelledby="looping-discussion-tab" data-collab-panel="discussion">
       <p>Ask questions and share ideas in the project’s Discord thread.</p>
       <a href="https://discord.com/channels/1580085187927216190/1580435051345223741" target="_blank" rel="noopener noreferrer">Join Discussion ↗</a>
     </section>
     <section class="collab-application" role="tabpanel" id="looping-apply-panel" aria-labelledby="looping-apply-tab" data-collab-panel="apply" hidden>
-      <p data-application-message role="status">Connect Discord first to submit</p>
-      <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a> first.</small>
+      <div class="collab-account"><div>
+      <p data-application-message role="status">Connect Discord to apply.</p>
+      </div>
       <button type="button" class="collab-login" data-application-login >Connect Discord</button>
+      <a data-application-fallback target="_blank" rel="noopener noreferrer" hidden>Open separate form ↗</a>
+      </div>
+      <div data-member-check hidden>
+        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin on Discord ↗</a>
+        <button type="button" data-member-retry>Check again</button>
+      </div>
       <form data-application-form>
         <fieldset >
           <label for="looping-contribution">What would you like to contribute?</label>

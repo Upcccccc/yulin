@@ -2,45 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation:auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VLM-as-Formalizer — Yulin 玉林</title>
   <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../homepage.css?v=2">
-  <link rel="stylesheet" href="../catalog.css?v=8">
-  <link rel="stylesheet" href="./detail.css">
-  <script src="./timeline.js" defer></script>
-  <link rel="stylesheet" href="../footer.css">
-  <script src="../submit-project.js?v=8" defer></script>
-  <script src="../catalog.js" defer></script>
+  <link rel="stylesheet" href="../catalog.css?v=9">
+  <link rel="stylesheet" href="./detail.css?v=2">
+  <script src="./timeline.js?v=2" defer></script>
+  <script src="../submit-project.js?v=9" defer></script>
+  <link rel="stylesheet" href="../reading.css">
+  <link rel="stylesheet" href="../shell.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to project</a>
-  <header class="catalog-header">
-    <div class="catalog-bar">
-      <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
-      <nav aria-label="Main navigation">
-        <a href="../">Home</a>
-        <a href="../team.html">Team</a>
-        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a class="submit-project" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
-      </nav>
-    </div>
-    <form id="project-search" class="catalog-search" action="../" method="get" role="search" aria-label="Filter projects" autocomplete="off">
-      <div class="filter-field">
-        <label for="method">Method</label>
-        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
-        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
-        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
+  <header class="mast">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <div class="mast-links">
+        <a class="projects" href="../">Projects</a>
+        <a class="team" href="../team.html">Team</a>
+        <a class="discord" href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
-      <div class="filter-field">
-        <label for="status">Status</label>
-        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
-        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
-        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
-      </div>
-      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
-      <button class="search-button" type="submit" aria-label="Search Projects"><img src="../assets/search.svg" alt="" width="19" height="19"></button>
-    </form>
+      <a class="submit-project" id="submit" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Submit project</a>
+    </nav>
   </header>
   <main id="main" class="project-page">
     <header class="project-heading">
@@ -63,38 +48,70 @@
         <section class="research-thread" aria-labelledby="timeline">
           <div class="journey-head"><h2 id="timeline">Project details</h2><button type="button" data-expand-all hidden>Expand all</button></div>
           <ol>
-          <li>
-            <details open>
-              <summary><span class="step-title">Formalize the scene</span></summary>
-              <div class="step-body">
-                <p>The model specifies objects, relations, and a goal. A solver uses those inputs to generate the plan.</p><figure class="timeline-figure"><img src="../assets/projects/vlm-formalizer.svg" loading="lazy" alt="Visual planning with a formalizer and a solver"></figure>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="step-title">Compare planning methods</span></summary>
-              <div class="step-body">
-                <p>Across three benchmarks, the study compared five ways to construct the formal description, including settings with multiple views and degraded images.</p>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="step-title">Locate errors in the description</span></summary>
-              <div class="step-body">
-                <p>Weaker models struggled most with relations between objects. Captions and scene graphs helped in some settings, with varying benefits.</p>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="step-title">Open question</span></summary>
-              <div class="step-body">
-                <p>Would improving relation recognition reduce planning errors on scenes with multiple views?</p>
-              </div>
-            </details>
-          </li>
+            <li>
+              <details open>
+                <summary><span class="step-title">Block plans averaged 12 steps</span></summary>
+                <div class="step-body">
+                  <p>The authors photographed 102 stacks of real blocks from four angles. A solver given the correct description needed 12 steps on average to rearrange the blocks as instructed.</p>
+                  <figure class="timeline-figure">
+                    <img src="../assets/projects/vlm-formalizer.svg" loading="lazy" alt="A model describes a scene and goal, then a separate program searches for a plan.">
+                    <figcaption><a href="https://arxiv.org/html/2509.21576v2#S2.F1">Figure 1 in the paper</a></figcaption>
+                  </figure>
+                  <div class="evidence">
+                    <table>
+                      <caption>Two new sets of planning problems · <a href="https://arxiv.org/html/2509.21576v2#S3">Section 3 in the paper</a></caption>
+                      <thead><tr><th scope="col">Task</th><th scope="col">Problems</th><th scope="col">Views per problem</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Real blocks</th><td>102</td><td>4</td></tr>
+                        <tr><th scope="row">Simulated homes</th><td>150</td><td>4–6 on average</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">A separate planner improved success</span></summary>
+                <div class="step-body">
+                  <p>The authors tried two routes. The model could write the steps itself, or it could describe the scene and goal for a planning program. The second route reached the goal more often across all three tests.</p>
+                  <figure class="timeline-figure">
+                    <img src="../assets/projects/vision-plan-success.svg" loading="lazy" alt="Planning and execution success for six approaches across three sets of tasks.">
+                    <figcaption><a href="https://arxiv.org/html/2509.21576v2#S5.F4">Figure 4 in the paper</a></figcaption>
+                  </figure>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">GPT-5.2 missed one-quarter of objects</span></summary>
+                <div class="step-body">
+                  <p>When GPT-5.2 wrote the scene description directly, every object it listed was correct, but it listed only about three-quarters of the objects it needed. A valid description can still leave out something essential.</p>
+                  <div class="evidence">
+                    <table>
+                      <caption>Objects in GPT-5.2’s direct description · <a href="https://arxiv.org/html/2509.21576v2#S5.T1">Table 1 in the paper</a></caption>
+                      <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Listed objects that were correct</th><td>100%</td></tr>
+                        <tr><th scope="row">Required objects it listed</th><td>74.75%</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Direct planning was most efficient</span></summary>
+                <div class="step-body">
+                  <p>Writing a caption before describing the scene often helped a plan succeed, but used more text. When the authors counted successes per unit of text processed, writing the actions directly was the most efficient approach.</p>
+                  <figure class="timeline-figure">
+                    <img src="../assets/projects/vision-plan-cost.svg" loading="lazy" alt="Text used and successful executions per unit of text for each planning method.">
+                    <figcaption><a href="https://arxiv.org/html/2509.21576v2#S5.F6.fig1">Figure 5 in the paper</a></figcaption>
+                  </figure>
+                </div>
+              </details>
+            </li>
           </ol>
         </section>
         <footer class="project-credits">
@@ -122,9 +139,6 @@
       </aside>
     </div>
   </main>
-  <footer class="site-footer">
-    <span>2026 Yulin</span>
-    <svg role="img" aria-label="X" width="16" height="16"><use href="./icons.svg#x"></use></svg>
-  </footer>
+  <footer class="site-footer"><span>© 2026 Yulin 玉林</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

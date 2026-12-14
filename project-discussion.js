@@ -24,19 +24,43 @@
         body:data?new URLSearchParams({...data,csrf:state.auth.csrf}):undefined
       });
       const result=await response.json();
-      if(!response.ok)throw new Error(result.error||'Unable to complete this request. Please try again.');
+      if(!response.ok) {
+        const error = new Error(result.error || 'Unable to complete this request. Please try again.');
+        error.membership = result.membership;
+        throw error;
+      }
       return result;
     }
+    const memberCheck = q('[data-member-check]');
+    const retry = q('[data-member-retry]');
+    function checkFailed(error) {
+      message(error.message);
+      send.disabled = true;
+      memberCheck.hidden = false;
+      const join = memberCheck.querySelector('a');
+      join.hidden = !error.membership;
+      join.textContent = error.membership === 'screening' ? 'Open Discord ↗' : 'Join Yulin on Discord ↗';
+      retry.textContent = error.membership === 'join' ? 'I’ve joined' : 'Check again';
+      if (error.membership) form.hidden = true;
+      dialog.scrollTop = 0;
+    }
+    retry.onclick = async () => {
+      retry.disabled = login.disabled = true;
+      message('Checking your membership…');
+      await refresh();
+      retry.disabled = login.disabled = false;
+      if (!form.hidden && !send.disabled) form.elements.contribution.focus({preventScroll:true});
+    };
     function show(result) {
+      memberCheck.hidden = true;
       state.application=result.application;
       const a=result.application;
       q('[data-application-form]').hidden=!!a||!!result.reviewer;
       q('[data-application-result]').hidden=!a;
       if(result.reviewer){message('You manage this project. Use the review inbox to review applications.');return;}
       if (!a) {
-        message(`Connected as ${result.username}. Your application goes to the project’s reviewers.`);
-        const submit = q('[data-application-form] button[type=submit]');
-        submit.disabled = false;
+        message(`Connected as ${result.username}. The project owner will review your application.`);
+        send.disabled = false;
         return;
       }
       message(`Application for ${result.username}`);
@@ -46,42 +70,121 @@
       const link=q('[data-private-workspace]');link.hidden=!a.workspace_url;
       if(a.workspace_url)link.href=a.workspace_url;else link.removeAttribute('href');
     }
-    async function refresh(){try{show(await api());}catch(error){message(error.message);}}
+    async function refresh(){
+      const auth = state.auth;
+      try {
+        const result = await api();
+        if (auth === state.auth) show(result);
+      } catch(error) {
+        if (auth === state.auth) checkFailed(error);
+      }
+    }
     const localPreview = state.api && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
       && state.api !== location.origin;
+    const login = q('[data-application-login]');
+    const form = q('[data-application-form]');
+    const send = form.querySelector('button[type=submit]');
+    const fallback = q('[data-application-fallback]');
+    if (state.api) fallback.href = state.api + '/apply/' + encodeURIComponent(dialog.dataset.project);
+    // A static localhost server cannot receive credentials for the production origin.
     if (localPreview) {
-      q('[data-application-form] fieldset').disabled = true;
+      message('Static preview. The live application opens separately.');
+      login.hidden = true;
+      form.hidden = true;
+      fallback.hidden = false;
     }
-    q('[data-application-login]').addEventListener('click',()=>{
-      if(!state.api)return;
-      if (localPreview) {
-        const login = new URL('/auth/login/apply/' + encodeURIComponent(dialog.dataset.project), state.api);
-        window.open(login.href, '_blank', 'noopener,noreferrer');
+    let watcher;
+    let wasDisabled;
+    function stopWatching(canceled = false) {
+      clearInterval(watcher);
+      state.popup = null;
+      if (canceled) send.disabled = wasDisabled;
+      login.disabled = false;
+      login.textContent = state.auth ? 'Switch account' : 'Connect Discord';
+    }
+    login.addEventListener('click',()=>{
+      if(!state.api || localPreview || state.popup)return;
+      fallback.hidden = true;
+      const next = encodeURIComponent('/popup/' + dialog.dataset.project);
+      state.popup = window.open(state.api + '/auth/login?next=' + next, '_blank', 'popup,width=500,height=740');
+      if (!state.popup) {
+        message('Allow popups and try again. Your draft will stay here.');
+        fallback.hidden = false;
         return;
       }
-      state.popup=window.open(`${state.api}/auth/login?next=${encodeURIComponent('/popup/'+dialog.dataset.project)}`,'yulin-discord-login','popup,width=500,height=740');
-      message(state.popup?'Complete Discord sign-in in the login window. Your form stays here.':'Allow the login popup, then try again. Your form stays here.');
+      wasDisabled = send.disabled;
+      send.disabled = true;
+      message('Finish connecting in the Discord window.');
+      login.disabled = true;
+      login.textContent = 'Connecting…';
+      // Give the final postMessage time to arrive before treating closure as a cancellation.
+      let closed = false;
+      watcher = setInterval(()=>{
+        if (!state.popup?.closed) return;
+        if (!closed) { closed = true; return; }
+        stopWatching(true);
+        message('Connection interrupted. Your draft stays here when you retry.');
+        fallback.hidden = false;
+        login.focus({preventScroll:true});
+      },450);
+    });
+    dialog.addEventListener('close',()=>{
+      if (state.popup) {
+        state.popup.close();
+        stopWatching(true);
+        message(state.auth ? 'Account unchanged.' : 'Connect Discord to continue.');
+      }
     });
     window.addEventListener('message',event=>{
       if(!state.popup||event.source!==state.popup||event.origin!==state.api||event.data?.type!=='yulin-auth')return;
       if(!/^[a-f0-9]{64}$/.test(event.data.token||'')||!/^[a-f0-9]{64}$/.test(event.data.csrf||''))return;
+      // Never keep a previous user's private result visible during a reconnect.
+      q('[data-application-result]').hidden = true;
+      send.disabled = true;
+      if (state.auth) {
+        q('[data-application-form]').reset();
+        q('[data-application-answer]').reset();
+      }
+      memberCheck.hidden = true;
+      message('Checking your application…');
+      dialog.classList.add('connected');
       state.auth={token:event.data.token,csrf:event.data.csrf};
-      state.popup=null;q('[data-application-login]').textContent='Reconnect Discord';refresh();
+      stopWatching();
+      refresh().then(()=>{
+        if(dialog.open && !form.hidden && !send.disabled) {
+          const firstEmpty = [...form.querySelectorAll('textarea,input')].find(field=>field.required && !field.validity.valid);
+          (firstEmpty || send).focus({preventScroll:true});
+        }
+      });
     });
     q('[data-application-form]').addEventListener('submit',async event=>{
       event.preventDefault();
       if(!state.auth){message(state.api?'Connect Discord before submitting.':'Applications are not open yet. Nothing has been sent.');return;}
       const button = event.target.querySelector('button[type=submit]');
-      if (!button || button.disabled) return;
+      if (!button || button.disabled || state.popup) return;
+      const auth = state.auth;
       const answers = Object.fromEntries(new FormData(event.target));
       button.disabled = true;
-      try { show(await api('POST', answers)); }
-      catch (error) { message(error.message); button.disabled = false; }
+      login.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        const result = await api('POST', answers);
+        if (auth === state.auth) show(result);
+      }
+      catch (error) { if (auth === state.auth) {
+        if (error.membership) checkFailed(error);
+        else { message(error.message); button.disabled = false; dialog.scrollTop = 0; }
+      } }
+      finally { login.disabled = false; button.textContent = 'Send application'; }
     });
     q('[data-application-answer]').addEventListener('submit',async event=>{
       event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;
-      try{show(await api('POST',{answer:new FormData(event.target).get('answer'),revision:state.application.revision},'/answer'));event.target.reset();}
-      catch(error){message(error.message);}finally{button.disabled=false;}
+      const auth = state.auth;
+      try {
+        const result = await api('POST', {answer:new FormData(event.target).get('answer'),revision:state.application.revision}, '/answer');
+        if (auth === state.auth) { show(result); event.target.reset(); }
+      } catch(error) { if (auth === state.auth) checkFailed(error); }
+      finally { button.disabled=false; }
     });
     q('[data-application-refresh]').addEventListener('click',refresh);
     const tabs=[...dialog.querySelectorAll('[data-collab-tab]')];

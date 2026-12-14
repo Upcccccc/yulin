@@ -214,7 +214,7 @@ def render(config, site):
     def assets(text, prefix):
         text = re.sub(r'<link[^>]+href="[.]+/project-discussion.css[^" ]*"[^>]*>\s*', '', text)
         text = re.sub(r'<script[^>]+src="[.]+/project-discussion.js[^" ]*"[^>]*>\s*</script>\s*', '', text)
-        return text.replace('</head>', f'<link rel="stylesheet" href="{prefix}/project-discussion.css?v=15">\n  <script src="{prefix}/project-discussion.js?v=15" defer></script>\n</head>')
+        return text.replace('</head>', f'<link rel="stylesheet" href="{prefix}/project-discussion.css?v=17">\n  <script src="{prefix}/project-discussion.js?v=18" defer></script>\n</head>')
 
     def replace_block(text, block):
         if BEGIN in text:
@@ -271,16 +271,23 @@ def render(config, site):
                 text = re.sub(r'(<div class="resource-links">.*?)(</div>)', lambda m: m[1] + anchor + '\n      ' + m[2], text, count=1, flags=re.S)
         block = f'''{BEGIN}
   <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title" data-project="{slug}" data-application-api="{endpoint}">
-    <header><div><p class="collab-eyebrow">YULIN</p><h2 id="discussion-title">Collaborate</h2><p class="collab-project-name">{title}</p></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
+    <header><div><h2 id="discussion-title">{title}</h2></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
     <div class="collab-tabs" role="tablist" aria-label="Collaboration options"><button type="button" role="tab" id="{slug}-discussion-tab" aria-controls="{slug}-discussion-panel" aria-selected="true" data-collab-tab="discussion">Discussion</button><button type="button" role="tab" id="{slug}-apply-tab" aria-controls="{slug}-apply-panel" aria-selected="false" tabindex="-1" data-collab-tab="apply">Apply to join</button></div>
     <section class="collab-discussion" role="tabpanel" id="{slug}-discussion-panel" aria-labelledby="{slug}-discussion-tab" data-collab-panel="discussion">
       <p>{discussion_note}</p>
       <a href="{url}" target="_blank" rel="noopener noreferrer">Join Discussion ↗</a>
     </section>
     <section class="collab-application" role="tabpanel" id="{slug}-apply-panel" aria-labelledby="{slug}-apply-tab" data-collab-panel="apply" hidden>
-      <p data-application-message role="status">{'Connect Discord first to submit' if ready else 'Applications are not open yet.'}</p>
-      <small>New here? <a href="{invite}" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a> first.</small>
+      <div class="collab-account"><div>
+      <p data-application-message role="status">{'Connect Discord to apply.' if ready else 'Applications are not open yet.'}</p>
+      </div>
       <button type="button" class="collab-login" data-application-login {'hidden' if not ready else ''}>Connect Discord</button>
+      <a data-application-fallback target="_blank" rel="noopener noreferrer" hidden>Open separate form ↗</a>
+      </div>
+      <div data-member-check hidden>
+        <a href="{invite}" target="_blank" rel="noopener noreferrer">Join Yulin on Discord ↗</a>
+        <button type="button" data-member-retry>Check again</button>
+      </div>
       <form data-application-form>
         <fieldset {'disabled' if not ready else ''}>
           <label for="{slug}-contribution">What would you like to contribute?</label>

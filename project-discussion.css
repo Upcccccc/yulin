@@ -1,44 +1,58 @@
-.discussion-dialog { width: min(42rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; box-sizing: border-box; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #bfc5bd; border-radius: 12px; color: #20251f; background: #faf9f5; }
+.discussion-dialog { width:min(560px,92vw); max-height:92dvh; overflow-y: auto; box-sizing: border-box; padding:clamp(1rem,2vw,1.7rem); border:none; border-radius:19px; box-shadow:0 24px 80px #15271c30; color: #20251f; background: #faf9f5; }
 .discussion-dialog::backdrop { background: rgb(20 28 24 / 48%); }
 .discussion-dialog [hidden] { display: none !important; }
 .discussion-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
-.discussion-dialog h2 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
 .discussion-dialog h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
 .discussion-dialog p { line-height: 1.5; margin: .5rem 0; }
-.discussion-dialog .collab-eyebrow { font: .7rem/1.4 system-ui, sans-serif; letter-spacing: .12em; color: #66725f; margin: 0 0 .55rem; }
 .collab-discussion a { display: inline-block; margin-top: .4rem; font-weight: 600; }
 .discussion-dialog a { color: #275b3f; text-underline-offset: 3px; }
 .discussion-dialog button { background: transparent; border: 0; font: inherit; cursor: pointer; padding: .3rem; }
 .discussion-dialog button:disabled { cursor: not-allowed; opacity: .5; }
 .discussion-dialog :focus-visible { outline: 3px solid #497659; outline-offset: 3px; }
-.discussion-dialog label { display: block; font: 700 .9rem/1.5 system-ui, sans-serif; margin-top: 1rem; }
-.discussion-dialog textarea, .discussion-dialog input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; font: .95rem/1.5 system-ui, sans-serif; color: #20251f; background: #fff; border: 1px solid #bfc5bd; border-radius: 6px; padding: .7rem; margin-top: .375rem; }
-.discussion-dialog textarea { min-height: 5rem; resize: vertical; }
-.discussion-dialog .collab-submit, .discussion-dialog .collab-login { border: 1px solid #275b3f; border-radius: 6px; padding: .65rem 1rem; margin-top: 1rem; font-size: .9rem; }
-.discussion-dialog .collab-login { display: block; margin-top: .375rem; }
-.discussion-dialog .collab-submit { display: block; background: #275b3f; color: #fff; }
-.discussion-dialog [data-application-message] { font: 700 .9rem/1.5 system-ui, sans-serif; margin: 0; }
+.discussion-dialog label { display: block; font: 600 .9rem/1.5 'DM Sans', sans-serif; margin-top: .8rem; }
+.discussion-dialog textarea, .discussion-dialog input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; font: .95rem/1.5 'DM Sans', sans-serif; color: #20251f; background: #fff; border: 1px solid #cfd9d1; border-radius: 10px; padding: .55rem .75rem; margin-top: .375rem; }
+.discussion-dialog textarea { min-height: 4.5rem; resize: vertical; }
+.discussion-dialog .collab-submit, .discussion-dialog .collab-login { border: 1px solid #275b3f; border-radius: 10px; padding: .65rem 1rem; margin-top: 1rem; font-size: .9rem; }
+.discussion-dialog [data-application-message] { font: 600 .9rem/1.5 'DM Sans', sans-serif; margin: 0; }
 .discussion-dialog [data-application-result] { padding-block: 1rem; }
 .discussion-dialog [data-application-question] { white-space: pre-wrap; overflow-wrap: anywhere; }
 .discussion-dialog [data-application-refresh] { display: block; text-decoration: underline; margin-top: 1rem; }
 .card .actions [data-project-discussion] { position: relative; z-index: 2; pointer-events: auto; cursor: pointer; }
-.discussion-dialog { width: min(38rem, calc(100vw - 2rem)); border-radius: 18px; box-shadow: 0 24px 80px #15271c30; }
-.discussion-dialog .collab-project-name { margin: .5rem 0 0; color: #596354; font-size: .95rem; }
+.discussion-dialog h2 { margin:0; color:#153d36; font:400 clamp(24px,3vw,30px)/1.1 'STIX Two Text',Georgia,serif; letter-spacing:-.035em; text-wrap:balance; overflow-wrap:anywhere; }
+.discussion-dialog .demo-note { font-size:13px; color:#835716; }
+.discussion-dialog .collab-account { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; color:#314e42; }
+.collab-account > div { flex:1 1 180px; overflow-wrap:anywhere; }
+.collab-account a { text-decoration:underline; }
+.discussion-dialog .collab-login { margin:0; color:white; background:#153d36; border:0; }
+.discussion-dialog.connected .collab-login { width:auto; color:#52685c; background:none; font-size:13px; text-decoration:underline; text-underline-offset:3px; padding:6px 0; }
+.discussion-dialog [data-member-check] a { display:inline-block; color:white; background:#153d36; padding:10px 16px; border-radius:10px; text-decoration:none; }
+.discussion-dialog [data-member-check] a:hover { background:#265849; }
+[data-member-check] { display:flex; align-items:center; gap:18px; margin:16px 0 0; flex-wrap:wrap; }
+.discussion-dialog [data-member-retry] { border:1px solid #c4d3c7; padding:9px 16px; border-radius:10px; color:#214f40; }
+.discussion-dialog [data-member-retry]:hover { background:#e8efe7; }
+.discussion-dialog .collab-submit { color:white; background:#153d36; width:100%; min-height:44px; font-weight:600; }
+.discussion-dialog .collab-consent { display:flex; align-items:baseline; gap:8px; font-weight:400; }
+.collab-consent input { margin:0; flex:none; }
+@media(max-width:520px) {
+  .discussion-dialog .collab-login { width:100%; }
+  .discussion-dialog textarea,.discussion-dialog input:not([type=checkbox]) { font-size:16px; }
+}
 .discussion-dialog [data-collab-close] { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; }
 .discussion-dialog [data-collab-close]:hover { background: #e7ece2; }
 .collab-tabs { display: flex; gap: .3rem; background: #e9ede4; border-radius: 10px; padding: .3rem; margin-top: 1rem; }
-.collab-tabs [role=tab] { flex: 1; border-radius: 7px; padding: .7rem; color: #53614e; font-size: .9rem; }
+.collab-tabs [role=tab] { flex: 1; border-radius: 7px; padding: .55rem .75rem; color: #53614e; font-size: .9rem; }
 .collab-tabs [aria-selected=true] { background: #fffefa; color: #254e35; box-shadow: 0 1px 5px #1f392015; font-weight: 600; }
 .collab-tabs [role=tab]:hover { color: #203e2c; background: #f5f7f0; }
 .collab-discussion, .collab-application { border: 0; padding-top: 1rem; }
 .discussion-dialog fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .discussion-dialog .collab-submit:not(:disabled):hover { background: #1c442c; }
-.discussion-dialog .collab-login:not(:disabled):hover { background: #e7ede1; }
+.discussion-dialog:not(.connected) .collab-login:not(:disabled):hover { background:#265849; color:white; }
+.discussion-dialog.connected .collab-login:not(:disabled):hover { color:#183e2f; }
 [data-project-discussion]:hover { background: #e5ede2; border-color: #477253; box-shadow: 0 3px 10px #23412c18; }
 [data-project-discussion]:focus-visible { outline: 3px solid #497659; outline-offset: 3px; }
 [data-project-discussion]:active { background: #d9e5d5; }
 @media (prefers-reduced-motion: no-preference) {
-  [data-project-discussion], .discussion-dialog button { transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
+  [data-project-discussion], .discussion-dialog button { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
   [data-project-discussion]:hover { transform: translateY(-2px); }
   [data-project-discussion]:active { transform: translateY(0) scale(.98); }
   .discussion-dialog[open] { animation: collab-enter 180ms ease-out; }

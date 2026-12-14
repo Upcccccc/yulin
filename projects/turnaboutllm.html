@@ -2,45 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation:auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TurnaboutLLM — Yulin 玉林</title>
   <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../homepage.css?v=2">
-  <link rel="stylesheet" href="../catalog.css?v=8">
-  <link rel="stylesheet" href="./detail.css">
-  <script src="./timeline.js" defer></script>
-  <link rel="stylesheet" href="../footer.css">
-  <script src="../submit-project.js?v=8" defer></script>
-  <script src="../catalog.js" defer></script>
+  <link rel="stylesheet" href="../catalog.css?v=9">
+  <link rel="stylesheet" href="./detail.css?v=2">
+  <script src="./timeline.js?v=2" defer></script>
+  <script src="../submit-project.js?v=9" defer></script>
+  <link rel="stylesheet" href="../reading.css">
+  <link rel="stylesheet" href="../shell.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to project</a>
-  <header class="catalog-header">
-    <div class="catalog-bar">
-      <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
-      <nav aria-label="Main navigation">
-        <a href="../">Home</a>
-        <a href="../team.html">Team</a>
-        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a class="submit-project" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
-      </nav>
-    </div>
-    <form id="project-search" class="catalog-search" action="../" method="get" role="search" aria-label="Filter projects" autocomplete="off">
-      <div class="filter-field">
-        <label for="method">Method</label>
-        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
-        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
-        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
+  <header class="mast">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <div class="mast-links">
+        <a class="projects" href="../">Projects</a>
+        <a class="team" href="../team.html">Team</a>
+        <a class="discord" href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
-      <div class="filter-field">
-        <label for="status">Status</label>
-        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
-        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
-        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
-      </div>
-      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
-      <button class="search-button" type="submit" aria-label="Search Projects"><img src="../assets/search.svg" alt="" width="19" height="19"></button>
-    </form>
+      <a class="submit-project" id="submit" href="../skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Submit project</a>
+    </nav>
   </header>
   <main id="main" class="project-page">
     <header class="project-heading">
@@ -63,38 +48,78 @@
         <section class="research-thread" aria-labelledby="timeline">
           <div class="journey-head"><h2 id="timeline">Project details</h2><button type="button" data-expand-all hidden>Expand all</button></div>
           <ol>
-          <li>
-            <details open>
-              <summary><span class="step-title">Pair testimony with evidence</span></summary>
-              <div class="step-body">
-                <p>In the opening case, a witness’s account conflicts with the autopsy. The model must identify both the statement and the evidence.</p><figure class="timeline-figure"><img src="../assets/projects/turnaboutllm-figure-1.png" loading="lazy" alt="A contradiction between testimony and evidence in Ace Attorney"></figure>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="step-title">Evaluate twelve models</span></summary>
-              <div class="step-body">
-                <p>Models searched for contradictions across long narrative contexts. Increasing reasoning effort did not consistently solve the task.</p>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="step-title">Vary the difficulty</span></summary>
-              <div class="step-body">
-                <p>The study examined how context size, the number of reasoning steps, and the number of possible answers affected performance.</p>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary><span class="step-title">Open question</span></summary>
-              <div class="step-body">
-                <p>Can a model identify the conflicting pair more reliably when it must cite both pieces of evidence?</p>
-              </div>
-            </details>
-          </li>
+            <li>
+              <details open>
+                <summary><span class="step-title">Puzzles averaged 21 evidence items</span></summary>
+                <div class="step-body">
+                  <p>In each detective-game puzzle, the model must pick both the disputed statement and the piece of evidence that contradicts it. The authors collected 306 puzzles. Each offered about 21 pieces of evidence on average.</p>
+                  <figure class="timeline-figure">
+                    <img src="../assets/projects/turnaboutllm-figure-1.png" loading="lazy" alt="A worked example showing how a statement and a piece of evidence contradict each other.">
+                    <figcaption><a href="https://arxiv.org/pdf/2505.15712v2#page=1">Figure 1 in the paper</a></figcaption>
+                  </figure>
+                  <div class="evidence">
+                    <table>
+                      <caption>Choices available per puzzle · <a href="https://arxiv.org/pdf/2505.15712v2#page=5">Table 3 in the paper</a></caption>
+                      <thead><tr><th scope="col">Choice</th><th scope="col">Average</th><th scope="col">Maximum</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Statements</th><td>5.7</td><td>11</td></tr>
+                        <tr><th scope="row">Pieces of evidence</th><td>21.1</td><td>38</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">DeepSeek-R1 led at 45.72%</span></summary>
+                <div class="step-body">
+                  <p>With the basic instructions, DeepSeek-R1 picked the correct pair most often, at 45.72%. The chart also shows how often each model got just the statement or just the evidence right.</p>
+                  <figure class="timeline-figure">
+                    <img src="../assets/projects/turnabout-model-accuracy.png" loading="lazy" alt="Accuracy of twelve models for the full pair, the evidence and the statement.">
+                    <figcaption><a href="https://arxiv.org/pdf/2505.15712v2#page=6">Figure 4 in the paper</a></figcaption>
+                  </figure>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Reasoning prompts sometimes hurt accuracy</span></summary>
+                <div class="step-body">
+                  <p>With no worked example, asking the model to reason through the puzzle helped GPT-4.1 and DeepSeek-V3. The same instruction lowered Llama 3.1-70B’s accuracy.</p>
+                  <div class="evidence">
+                    <table>
+                      <caption>Correct pairs, with no worked example · <a href="https://arxiv.org/pdf/2505.15712v2#page=13">Table 4 in the paper</a></caption>
+                      <thead><tr><th scope="col">Model</th><th scope="col">Basic instructions</th><th scope="col">Explain the reasoning</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">GPT-4.1</th><td>36.09%</td><td>40.15%</td></tr>
+                        <tr><th scope="row">DeepSeek-V3</th><td>33.09%</td><td>40.52%</td></tr>
+                        <tr><th scope="row">Llama 3.1-70B</th><td>25.19%</td><td>10.27%</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Models often misread case facts</span></summary>
+                <div class="step-body">
+                  <p>The authors read a sample of incorrect answers. For all three models they examined, more than 40% of those answers contained an error in extracting a fact from the case.</p>
+                  <div class="evidence">
+                    <table>
+                      <caption>Sampled wrong answers with a fact-extraction error · <a href="https://arxiv.org/pdf/2505.15712v2#page=13">Table 5 in the paper</a></caption>
+                      <thead><tr><th scope="col">Model</th><th scope="col">Share</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">DeepSeek-R1</th><td>47.1%</td></tr>
+                        <tr><th scope="row">QwQ-32B</th><td>44.4%</td></tr>
+                        <tr><th scope="row">GPT-4.1</th><td>45.5%</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </li>
           </ol>
         </section>
         <footer class="project-credits">
@@ -111,9 +136,6 @@
       </aside>
     </div>
   </main>
-  <footer class="site-footer">
-    <span>2026 Yulin</span>
-    <svg role="img" aria-label="X" width="16" height="16"><use href="./icons.svg#x"></use></svg>
-  </footer>
+  <footer class="site-footer"><span>© 2026 Yulin 玉林</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

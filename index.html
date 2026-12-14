@@ -2,84 +2,82 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation:auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse Yulin research projects by method, status, and author.">
   <title>Yulin 玉林</title>
   <link rel="icon" href="./ginkgo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./homepage.css?v=2">
-  <link rel="stylesheet" href="./catalog.css?v=8">
-  <link rel="stylesheet" href="./footer.css">
-  <script src="./catalog.js?v=3" defer></script>
-  <script src="./submit-project.js?v=8" defer></script>
+  <link rel="stylesheet" href="./catalog-header.css?v=6">
+  <link rel="stylesheet" href="./directory.css?v=6">
+  <script src="./directory.js?v=4" defer></script>
+  <script src="./submit-project.js?v=9" defer></script>
+  <link rel="stylesheet" href="./shell.css">
 </head>
-<body>
-  <a class="skip" href="#main">Skip to projects</a>
-  <header class="catalog-header">
-    <div class="catalog-bar">
-      <a class="wordmark" href="./" aria-label="Yulin home"><img src="./ginkgo.svg" width="35" height="35" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
-      <nav aria-label="Main navigation">
-        <a href="./" aria-current="page">Home</a>
-        <a href="./team.html">Team</a>
-        <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a class="submit-project" href="./skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><span class="submit-project-label">Submit Project</span> <span aria-hidden="true">+</span></a>
-      </nav>
-    </div>
-    <form id="project-search" class="catalog-search" role="search" aria-label="Filter projects" autocomplete="off">
-      <div class="filter-field">
-        <label for="method">Method</label>
-        <input id="method" name="method" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="methods" placeholder="Any" spellcheck="false">
-        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Methods" aria-controls="methods"></button>
-        <ul class="filter-menu" id="methods" role="listbox" tabindex="-1" aria-label="Method options" hidden></ul>
+<body id="top">
+<a class="skip" href="#projects">Skip to projects</a>
+<div class="panorama" aria-hidden="true"><div class="scene"><img alt="" fetchpriority="high" src="./assets/yulin-street.webp"></div></div>
+  <header class="mast">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="./" aria-label="Yulin home"><img src="./ginkgo.svg" alt="">Yulin <span lang="zh-Hans">玉林</span></a>
+      <div class="mast-links">
+        <a class="projects" href="#projects" aria-current="page">Projects</a>
+        <a class="team" href="./team.html">Team</a>
+        <a class="discord" href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Discord <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
-      <div class="filter-field">
-        <label for="status">Status</label>
-        <input id="status" name="status" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="statuses" placeholder="Any" spellcheck="false">
-        <button type="button" class="menu-toggle" tabindex="-1" aria-label="Show Statuses" aria-controls="statuses"></button>
-        <ul class="filter-menu" id="statuses" role="listbox" tabindex="-1" aria-label="Status options" hidden></ul>
-      </div>
-      <label class="filter-field">Author<input name="author" type="text" placeholder="Name" spellcheck="false"></label>
-      <button class="search-button" type="submit" aria-label="Search Projects"><img src="./assets/search.svg" alt="" width="19" height="19"></button>
-    </form>
+      <a class="submit-project" id="submit" href="./skills/nimbus-submit-project/SKILL.md" aria-haspopup="dialog" aria-controls="submission-guide"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Submit project</a>
+    </nav>
   </header>
-  <main id="main" class="catalog">
-    <h1 class="visually-hidden">Yulin research projects</h1>
-    <div class="filter-summary">
-      <span role="status" aria-live="polite" id="match-count"></span>
-      <button type="reset" form="project-search" hidden>Clear Filters</button>
-    </div>
-    <div id="workstreams">
+<main>
+<div class="wrap hero">
+<div class="intro"><h1>Team up<br><em>on any research project</em></h1></div>
+</div>
+<div class="tools" id="projects" tabindex="-1" role="search"><div class="wrap controls">
+<label class="query"><i data-icon="search"></i><input id="q" type="search" placeholder="Search projects, authors, methods" aria-label="Search projects, authors, or methods" autocomplete="off"></label>
+<div class="selectors" id="filters">
+<label><span data-icon="grid"></span><span id="areaLabel">All fields</span><i data-icon="down"></i><select id="area" aria-label="Field"><option value="">All fields</option></select></label>
+<label><span data-icon="status"></span><span id="statusLabel">Any status</span><i data-icon="down"></i><select id="status" aria-label="Status"><option value="">Any status</option><option>Ongoing</option><option>Published</option><option>Shelved</option></select></label>
+<label><span data-icon="sliders"></span><span id="needsLabel">Project needs</span><i data-icon="down"></i><select id="needs" aria-label="Project needs"><option value="">Project needs</option><option value="join">Open to join</option><option value="gpu">Needs compute</option></select></label>
+</div>
+</div></div>
+<div class="wrap results"><div id="found" hidden><span id="count" role="status"></span><button class="clear">Clear filters <i data-icon="x"></i></button></div><div id="workstreams">
       <section class="theme" aria-labelledby="architecture">
         <h2 id="architecture">Architecture</h2>
         <ul class="listings">
           <li data-created="2027-01-22" data-methods="Attention" data-authors="Muyu He, Yuchen Liu, Xinming Li, Li Zhang">
-            <a class="listing" href="./projects/single-head.html">
+            <a class="listing" href="./projects/single-head.html" aria-labelledby="title-single-head">
               <span class="cover"><img src="./assets/projects/validation-loss-card.png" alt="Validation loss over the final 20% of training. The red curve for embedding input with a learnable sink stays below the other five models."></span>
-              <span class="listing-name">Single-Head Full Attention</span>
+              <span class="listing-name" id="title-single-head">Single-Head Full Attention</span>
+              <span class="listing-credit">
+                <span class="listing-status status-tag ongoing">Ongoing</span>
+                <span class="byline" title="All authors: Muyu He, Yuchen Liu, Xinming Li, Li Zhang">Muyu He, Yuchen Liu, Xinming Li <span class="more-authors">+1</span></span>
+              </span>
+              <span class="summary">Can a single head with token embeddings as values lower validation loss?</span>
             </a>
-            <div class="listing-credit">
-              <span class="listing-status status-tag ongoing">Ongoing</span>
-              <a class="byline" href="./projects/single-head.html#authors" aria-label="All authors: Muyu He, Yuchen Liu, Xinming Li, Li Zhang">Muyu He, Yuchen Liu, Xinming Li <span class="more-authors">+1</span></a>
-            </div>
+            <div class="actions"><a class="resource paper" href="https://riddlehe.github.io/blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html" target="_blank" rel="noopener noreferrer">Paper</a><button class="ask" data-compute data-need="Finishing the 1.5B-parameter, 100B-token run within one month requires more compute, ideally 4–8 GPUs for about 1.5 weeks.">4–8 GPUs needed</button></div>
           </li>
           <li data-created="2027-01-22" data-methods="Looping, Layer dropout" data-authors="Yuchen Liu, Muyu He, Xinming Li">
-            <a class="listing" href="./projects/looping.html">
+            <a class="listing" href="./projects/looping.html" aria-labelledby="title-looping">
               <span class="cover"><img src="./assets/projects/mobius-strip.png" alt="A blue Möbius strip with a single half-twist"></span>
-              <span class="listing-name">Random Dropout in Looped LMs</span>
+              <span class="listing-name" id="title-looping">Random Dropout in Looped LMs</span>
+              <span class="listing-credit">
+                <span class="listing-status status-tag ongoing">Ongoing</span>
+                <span class="byline" title="All authors: Yuchen Liu, Muyu He, Xinming Li">Yuchen Liu, Muyu He, Xinming Li</span>
+              </span>
+              <span class="summary">When should a looped model skip layers during training?</span>
             </a>
-            <div class="listing-credit">
-              <span class="listing-status status-tag ongoing">Ongoing</span>
-              <a class="byline" href="./projects/looping.html#authors" aria-label="All authors: Yuchen Liu, Muyu He, Xinming Li">Yuchen Liu, Muyu He, Xinming Li</a>
-            </div>
+            <div class="actions"><button class="ask" data-compute data-need="We need at least four H100 GPUs to compare early dropout with dropout throughout training at matched compute.">4+ H100s needed</button></div>
           </li>
           <li data-created="2026-06-01" data-methods="Value tables, Attention" data-authors="Muyu He, Yuchen Liu, Qingya Huang, Li Zhang">
-            <a class="listing" href="./projects/value-table.html">
+            <a class="listing" href="./projects/value-table.html" aria-labelledby="title-value-table">
               <span class="cover"><img src="./assets/projects/value-table.png" alt="Three architectures for computing value vectors"></span>
-              <span class="listing-name">Bank of Values</span>
+              <span class="listing-name" id="title-value-table">Bank of Values</span>
+              <span class="listing-credit">
+                <span class="listing-status status-tag published">Published</span>
+                <span class="byline" title="All authors: Muyu He, Yuchen Liu, Qingya Huang, Li Zhang">Muyu He, Yuchen Liu, Qingya Huang <span class="more-authors">+1</span></span>
+              </span>
+              <span class="summary">Do deep attention layers need context to compute their values?</span>
             </a>
-            <div class="listing-credit">
-              <span class="listing-status status-tag published">Published</span>
-              <a class="byline" href="./projects/value-table.html#authors" aria-label="All authors: Muyu He, Yuchen Liu, Qingya Huang, Li Zhang">Muyu He, Yuchen Liu, Qingya Huang <span class="more-authors">+1</span></a>
-            </div>
+            <div class="actions"><a class="resource paper" href="https://arxiv.org/abs/2606.02780" target="_blank" rel="noopener noreferrer">Paper</a></div>
           </li>
         </ul>
       </section>
@@ -87,34 +85,40 @@
         <h2 id="mechanistic-interpretability">Mechanistic interpretability</h2>
         <ul class="listings">
           <li data-created="2026-09-28" data-methods="Causal intervention, Attention" data-authors="Muyu He, Yuchen Liu, Ran Tao, Li Zhang">
-            <a class="listing" href="./projects/entity-copying.html">
+            <a class="listing" href="./projects/entity-copying.html" aria-labelledby="title-entity-copying">
               <span class="cover"><img src="./assets/projects/entity-copying.svg" alt="Two interventions for tracing entity copying"></span>
-              <span class="listing-name">Entity Copying</span>
+              <span class="listing-name" id="title-entity-copying">Entity Copying</span>
+              <span class="listing-credit">
+                <span class="listing-status status-tag published">Published</span>
+                <span class="byline" title="All authors: Muyu He, Yuchen Liu, Ran Tao, Li Zhang">Muyu He, Yuchen Liu, Ran Tao <span class="more-authors">+1</span></span>
+              </span>
+              <span class="summary">Which layers recover a name from the prompt?</span>
             </a>
-            <div class="listing-credit">
-              <span class="listing-status status-tag published">Published</span>
-              <a class="byline" href="./projects/entity-copying.html#authors" aria-label="All authors: Muyu He, Yuchen Liu, Ran Tao, Li Zhang">Muyu He, Yuchen Liu, Ran Tao <span class="more-authors">+1</span></a>
-            </div>
+            <div class="actions"><a class="resource paper" href="https://arxiv.org/abs/2609.35663" target="_blank" rel="noopener noreferrer">Paper</a></div>
           </li>
           <li data-created="2026-04-06" data-methods="Causal intervention, Attention" data-authors="Muyu He, Yuchen Liu, Xiangming Gu">
-            <a class="listing" href="./projects/attention-sinks.html">
+            <a class="listing" href="./projects/attention-sinks.html" aria-labelledby="title-attention-sinks">
               <span class="cover"><img src="./assets/projects/sinks-mlp-grid-thumbnail.png" alt="Ten plots of weights and activations in the layer 6 MLP, with outlier dimensions highlighted"></span>
-              <span class="listing-name">The Remaining Mysteries of Attention Sinks</span>
+              <span class="listing-name" id="title-attention-sinks">The Remaining Mysteries of Attention Sinks</span>
+              <span class="listing-credit">
+                <span class="listing-status status-tag published">Published</span>
+                <span class="byline" title="All authors: Muyu He, Yuchen Liu, Xiangming Gu">Muyu He, Yuchen Liu, Xiangming Gu</span>
+              </span>
+              <span class="summary">Why does Qwen3-8B attend so strongly to its first token?</span>
             </a>
-            <div class="listing-credit">
-              <span class="listing-status status-tag published">Published</span>
-              <a class="byline" href="./projects/attention-sinks.html#authors" aria-label="All authors: Muyu He, Yuchen Liu, Xiangming Gu">Muyu He, Yuchen Liu, Xiangming Gu</a>
-            </div>
+            <div class="actions"><a class="resource paper" href="https://riddlehe.github.io/blog/the-remaining-mysteries-of-attention-sinks.html" target="_blank" rel="noopener noreferrer">Blog</a></div>
           </li>
           <li data-created="2025-10-06" data-methods="Activation steering, User simulation" data-authors="Muyu He, Anand Kumar, Tsach Mackey, Meghana Rajeev, James Zou, Nazneen Rajani">
-            <a class="listing" href="./projects/trait-basis.html">
+            <a class="listing" href="./projects/trait-basis.html" aria-labelledby="title-trait-basis">
               <span class="cover"><img src="./assets/projects/trait-basis.png" alt="TraitBasis extracts a steering vector from activation differences between paired conversations"></span>
-              <span class="listing-name">TraitBasis</span>
+              <span class="listing-name" id="title-trait-basis">TraitBasis</span>
+              <span class="listing-credit">
+                <span class="listing-status status-tag published">Published</span>
+                <span class="byline" title="All authors: Muyu He, Anand Kumar, Tsach Mackey, Meghana Rajeev, James Zou, Nazneen Rajani">Muyu He, Anand Kumar, Tsach Mackey <span class="more-authors">+3</span></span>
+              </span>
+              <span class="summary">Can a simulator consistently play an impatient or skeptical user?</span>
             </a>
-            <div class="listing-credit">
-              <span class="listing-status status-tag published">Published</span>
-              <a class="byline" href="./projects/trait-basis.html#authors" aria-label="All authors: Muyu He, Anand Kumar, Tsach Mackey, Meghana Rajeev, James Zou, Nazneen Rajani">Muyu He, Anand Kumar, Tsach Mackey <span class="more-authors">+3</span></a>
-            </div>
+            <div class="actions"><a class="resource paper" href="https://arxiv.org/abs/2510.04491" target="_blank" rel="noopener noreferrer">Paper</a></div>
           </li>
         </ul>
       </section>
@@ -122,52 +126,59 @@
         <h2 id="evaluation">Agentic Eval</h2>
         <ul class="listings">
           <li data-created="2026-04-01" data-methods="Long-term planning, Agent simulation" data-authors="Muyu He, Adit Jain, Anand Kumar, Vincent Tu, Soumyadeep Bakshi, Sachin Patro, Nazneen Rajani">
-            <a class="listing" href="./projects/yc-bench.html">
+            <a class="listing" href="./projects/yc-bench.html" aria-labelledby="title-yc-bench">
               <span class="cover"><img src="./assets/projects/yc-bench-funds.png" alt="Startup funds over one simulated year for twelve models, averaged across three seeds"></span>
-              <span class="listing-name">YC-Bench</span>
+              <span class="listing-name" id="title-yc-bench">YC-Bench</span>
+              <span class="listing-credit">
+                <span class="listing-status status-tag published">Published</span>
+                <span class="byline" title="All authors: Muyu He, Adit Jain, Anand Kumar, Vincent Tu, Soumyadeep Bakshi, Sachin Patro, Nazneen Rajani">Muyu He, Adit Jain, Anand Kumar <span class="more-authors">+4</span></span>
+              </span>
+              <span class="summary">How well can AI agents run a startup for a full year?</span>
             </a>
-            <div class="listing-credit">
-              <span class="listing-status status-tag published">Published</span>
-              <a class="byline" href="./projects/yc-bench.html#authors" aria-label="All authors: Muyu He, Adit Jain, Anand Kumar, Vincent Tu, Soumyadeep Bakshi, Sachin Patro, Nazneen Rajani">Muyu He, Adit Jain, Anand Kumar <span class="more-authors">+4</span></a>
-            </div>
+            <div class="actions"><a class="resource paper" href="https://arxiv.org/abs/2604.01212" target="_blank" rel="noopener noreferrer">Paper</a></div>
           </li>
           <li data-created="2025-09-25" data-methods="Formal planning" data-authors="Muyu He, Yuxi Zheng, Yuchen Liu, Zijian An, Bill Cai, Jiani Huang, Lifeng Zhou, Feng Liu, Ziyang Li, Li Zhang">
-            <a class="listing" href="./projects/vlm-formalizer.html">
+            <a class="listing" href="./projects/vlm-formalizer.html" aria-labelledby="title-vlm-formalizer">
               <span class="cover"><img src="./assets/projects/vlm-formalizer.svg" alt="Visual planning with a formalizer and a solver"></span>
-              <span class="listing-name">VLM-as-Formalizer</span>
+              <span class="listing-name" id="title-vlm-formalizer">VLM-as-Formalizer</span>
+              <span class="listing-credit">
+                <span class="listing-status status-tag published">Published</span>
+                <span class="byline" title="All authors: Muyu He, Yuxi Zheng, Yuchen Liu, Zijian An, Bill Cai, Jiani Huang, Lifeng Zhou, Feng Liu, Ziyang Li, Li Zhang">Muyu He, Yuxi Zheng, Yuchen Liu <span class="more-authors">+7</span></span>
+              </span>
+              <span class="summary">Can a vision model describe a planning problem better than it can solve it?</span>
             </a>
-            <div class="listing-credit">
-              <span class="listing-status status-tag published">Published</span>
-              <a class="byline" href="./projects/vlm-formalizer.html#authors" aria-label="All authors: Muyu He, Yuxi Zheng, Yuchen Liu, Zijian An, Bill Cai, Jiani Huang, Lifeng Zhou, Feng Liu, Ziyang Li, Li Zhang">Muyu He, Yuxi Zheng, Yuchen Liu <span class="more-authors">+7</span></a>
-            </div>
+            <div class="actions"><a class="resource paper" href="https://arxiv.org/abs/2509.21576" target="_blank" rel="noopener noreferrer">Paper</a></div>
           </li>
           <li data-created="2025-05-21" data-methods="Deductive reasoning" data-authors="Yuan Yuan, Muyu He, Muhammad Adil Shahid, Jiani Huang, Ziyang Li, Li Zhang">
-            <a class="listing" href="./projects/turnaboutllm.html">
+            <a class="listing" href="./projects/turnaboutllm.html" aria-labelledby="title-turnaboutllm">
               <span class="cover"><img src="./assets/projects/turnaboutllm-figure-1.png" alt="A contradiction between testimony and evidence in Ace Attorney"></span>
-              <span class="listing-name">TurnaboutLLM</span>
+              <span class="listing-name" id="title-turnaboutllm">TurnaboutLLM</span>
+              <span class="listing-credit">
+                <span class="listing-status status-tag published">Published</span>
+                <span class="byline" title="All authors: Yuan Yuan, Muyu He, Muhammad Adil Shahid, Jiani Huang, Ziyang Li, Li Zhang">Yuan Yuan, Muyu He, Muhammad Adil Shahid <span class="more-authors">+3</span></span>
+              </span>
+              <span class="summary">Can a language model find the contradiction in a witness statement?</span>
             </a>
-            <div class="listing-credit">
-              <span class="listing-status status-tag published">Published</span>
-              <a class="byline" href="./projects/turnaboutllm.html#authors" aria-label="All authors: Yuan Yuan, Muyu He, Muhammad Adil Shahid, Jiani Huang, Ziyang Li, Li Zhang">Yuan Yuan, Muyu He, Muhammad Adil Shahid <span class="more-authors">+3</span></a>
-            </div>
+            <div class="actions"><a class="resource paper" href="https://arxiv.org/abs/2505.15712" target="_blank" rel="noopener noreferrer">Paper</a></div>
           </li>
           <li data-created="2024-06-11" data-methods="Text-to-image evaluation" data-authors="Xingyu Fu, Muyu He, Yujie Lu, William Yang Wang, Dan Roth">
-            <a class="listing" href="./projects/commonsense-t2i.html">
+            <a class="listing" href="./projects/commonsense-t2i.html" aria-labelledby="title-commonsense-t2i">
               <span class="cover"><img src="./assets/projects/commonsense-t2i-figure-1.png" alt="Four image generators depict a lightbulb without electricity"></span>
-              <span class="listing-name">Commonsense-T2I Challenge</span>
+              <span class="listing-name" id="title-commonsense-t2i">Commonsense-T2I Challenge</span>
+              <span class="listing-credit">
+                <span class="listing-status status-tag published">Published</span>
+                <span class="byline" title="All authors: Xingyu Fu, Muyu He, Yujie Lu, William Yang Wang, Dan Roth">Xingyu Fu, Muyu He, Yujie Lu <span class="more-authors">+2</span></span>
+              </span>
+              <span class="summary">Do generated images respect everyday physical constraints?</span>
             </a>
-            <div class="listing-credit">
-              <span class="listing-status status-tag published">Published</span>
-              <a class="byline" href="./projects/commonsense-t2i.html#authors" aria-label="All authors: Xingyu Fu, Muyu He, Yujie Lu, William Yang Wang, Dan Roth">Xingyu Fu, Muyu He, Yujie Lu <span class="more-authors">+2</span></a>
-            </div>
+            <div class="actions"><a class="resource paper" href="https://arxiv.org/abs/2406.07546" target="_blank" rel="noopener noreferrer">Paper</a></div>
           </li>
         </ul>
       </section>
     </div>
-  </main>
-  <footer class="site-footer">
-    <span>2026 Yulin</span>
-    <svg role="img" aria-label="X" width="16" height="16"><use href="./projects/icons.svg#x"></use></svg>
-  </footer>
+  </div>
+</main>
+<footer class="site-footer"><span>© 2026 Yulin 玉林</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="dialog" aria-labelledby="dtitle"><button class="close" aria-label="Close" autofocus><i data-icon="x"></i></button><div id="panel" tabindex="0" role="region" aria-labelledby="dtitle"></div><div id="rail" aria-hidden="true"><span></span></div></dialog>
 </body>
 </html>
