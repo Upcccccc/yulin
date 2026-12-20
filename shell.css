@@ -58,3 +58,18 @@ body > .site-footer {
   .mast .submit-project:hover { transform:translateY(-1px); }
   .mast .discord:hover svg { transform:translate(2px,-2px); }
 }
+/* Keep the application inbox reachable even on the smallest masthead. */
+.mast .my-applications { white-space:nowrap; }
+.mast .my-applications svg { display:none; }
+@media(max-width:935px){
+  .mast nav { gap:19px; }
+  .mast-links { gap:16px; }
+  .mast .my-applications span { display:none; }
+  .mast .my-applications svg { display:block; }
+  .mast .my-applications { min-width:29px; justify-content:center; }
+}
+@media(max-width:760px){ .mast .discord { display:none; } }
+@media(max-width:710px){ .mast nav,.mast-links { gap:11px; } }
+@media(max-width:455px){ .mast .submit-project svg { display:none; } }
+@media(max-width:410px){ .mast .brand { font-size:0; gap:0; } }
+@media(max-width:365px){ .mast nav,.mast-links { gap:6px; font-size:12px; } .mast .submit-project { padding-inline:7px; } }
