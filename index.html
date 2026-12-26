@@ -71,7 +71,7 @@
             </a>
             <div class="actions"><a class="resource paper" href="https://riddlehe.github.io/blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html" target="_blank" rel="noopener noreferrer">Paper</a><button class="ask" data-compute data-need="Finishing the 1.5B-parameter, 100B-token run within one month requires more compute, ideally 4–8 GPUs for about 1.5 weeks.">4–8 GPUs needed</button></div>
           </li>
-          <li data-created="2027-01-22" data-methods="Looping, Layer dropout" data-authors="Yuchen Liu, Muyu He, Xinming Li">
+          <li data-created="2027-01-22" data-methods="Looping, Layer dropout, Layer selection, Looped Transformers, REINFORCE" data-authors="Yuchen Liu, Muyu He, Xinming Li">
             <a class="listing" href="./projects/looping.html" aria-labelledby="title-looping">
               <span class="cover"><img src="./assets/projects/mobius-strip.png" alt="A blue Möbius strip with a single half-twist"></span>
               <span class="listing-name" id="title-looping">Random Dropout in Looped LMs</span>
@@ -79,9 +79,9 @@
                 <span class="listing-status status-tag ongoing">Ongoing</span>
                 <span class="byline" title="All authors: Yuchen Liu, Muyu He, Xinming Li">Yuchen Liu, Muyu He, Xinming Li</span>
               </span>
-              <span class="summary">When should a looped model skip layers during training?</span>
+              <span class="summary">Which layers can a looped Transformer skip on each pass?</span>
             </a>
-            <div class="actions"><button class="ask" data-compute data-need="We need at least four H100 GPUs to compare early dropout with dropout throughout training at matched compute.">4+ H100s needed</button></div>
+            <div class="actions"><a class="resource paper" href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html" target="_blank" rel="noopener noreferrer">Blog</a><button type="button" class="ask" aria-haspopup="dialog" aria-label="Preview Looping results, 25% fewer layer calls">96 → 72 calls</button></div>
           </li>
           <li data-created="2026-06-01" data-methods="Value tables, Attention" data-authors="Muyu He, Yuchen Liu, Qingya Huang, Li Zhang">
             <a class="listing" href="./projects/value-table.html" aria-labelledby="title-value-table">

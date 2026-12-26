@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364" width="800" height="364" role="img" aria-labelledby="title desc">
+  <title id="title">Layer use across four passes, seed 42</title>
+  <desc id="desc">Each row runs 18 layers. Layer 7 runs only on pass one. Layer 14 runs on every pass.</desc>
+  <rect width="800" height="364" fill="white"/>
+  <defs><rect id="cell" width="25" height="34" rx="4"/></defs>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#27463d">
+    <rect x="12" y="53" width="16" height="16" rx="3" fill="#24594e"/><text x="36" y="68">Always kept</text>
+    <rect x="186" y="53" width="16" height="16" rx="3" fill="#6aba91"/><text x="210" y="68">Selected</text>
+    <rect x="335" y="53" width="16" height="16" rx="3" fill="#e8edea"/><text x="359" y="68">Skipped</text>
+    <text x="9" y="144" font-weight="bold">Layer</text>
+    <text x="93" y="144" text-anchor="middle">1</text>
+    <text x="123" y="144" text-anchor="middle">2</text>
+    <text x="153" y="144" text-anchor="middle">3</text>
+    <text x="183" y="144" text-anchor="middle">4</text>
+    <text x="213" y="144" text-anchor="middle">5</text>
+    <text x="243" y="144" text-anchor="middle">6</text>
+    <text x="273" y="144" text-anchor="middle">7</text>
+    <text x="303" y="144" text-anchor="middle">8</text>
+    <text x="333" y="144" text-anchor="middle">9</text>
+    <text x="363" y="144" text-anchor="middle">10</text>
+    <text x="393" y="144" text-anchor="middle">11</text>
+    <text x="423" y="144" text-anchor="middle">12</text>
+    <text x="453" y="144" text-anchor="middle">13</text>
+    <text x="483" y="144" text-anchor="middle">14</text>
+    <text x="513" y="144" text-anchor="middle">15</text>
+    <text x="543" y="144" text-anchor="middle">16</text>
+    <text x="573" y="144" text-anchor="middle">17</text>
+    <text x="603" y="144" text-anchor="middle">18</text>
+    <text x="633" y="144" text-anchor="middle">19</text>
+    <text x="663" y="144" text-anchor="middle">20</text>
+    <text x="693" y="144" text-anchor="middle">21</text>
+    <text x="723" y="144" text-anchor="middle">22</text>
+    <text x="753" y="144" text-anchor="middle">23</text>
+    <text x="783" y="144" text-anchor="middle">24</text>
+    <g transform="translate(0 162)">
+      <text x="9" y="23">Pass 1</text>
+      <use href="#cell" x="80" fill="#24594e"/>
+      <use href="#cell" x="110" fill="#24594e"/>
+      <use href="#cell" x="140" fill="#24594e"/>
+      <use href="#cell" x="170" fill="#24594e"/>
+      <use href="#cell" x="200" fill="#6aba91"/>
+      <use href="#cell" x="230" fill="#6aba91"/>
+      <use href="#cell" x="260" fill="#6aba91"/>
+      <use href="#cell" x="290" fill="#6aba91"/>
+      <use href="#cell" x="320" fill="#6aba91"/>
+      <use href="#cell" x="350" fill="#e8edea"/>
+      <use href="#cell" x="380" fill="#e8edea"/>
+      <use href="#cell" x="410" fill="#6aba91"/>
+      <use href="#cell" x="440" fill="#6aba91"/>
+      <use href="#cell" x="470" fill="#6aba91"/>
+      <use href="#cell" x="500" fill="#e8edea"/>
+      <use href="#cell" x="530" fill="#6aba91"/>
+      <use href="#cell" x="560" fill="#6aba91"/>
+      <use href="#cell" x="590" fill="#e8edea"/>
+      <use href="#cell" x="620" fill="#e8edea"/>
+      <use href="#cell" x="650" fill="#e8edea"/>
+      <use href="#cell" x="680" fill="#24594e"/>
+      <use href="#cell" x="710" fill="#24594e"/>
+      <use href="#cell" x="740" fill="#24594e"/>
+      <use href="#cell" x="770" fill="#24594e"/>
+    </g>
+    <g transform="translate(0 210)">
+      <text x="9" y="23">Pass 2</text>
+      <use href="#cell" x="80" fill="#24594e"/>
+      <use href="#cell" x="110" fill="#24594e"/>
+      <use href="#cell" x="140" fill="#24594e"/>
+      <use href="#cell" x="170" fill="#24594e"/>
+      <use href="#cell" x="200" fill="#6aba91"/>
+      <use href="#cell" x="230" fill="#6aba91"/>
+      <use href="#cell" x="260" fill="#e8edea"/>
+      <use href="#cell" x="290" fill="#6aba91"/>
+      <use href="#cell" x="320" fill="#e8edea"/>
+      <use href="#cell" x="350" fill="#6aba91"/>
+      <use href="#cell" x="380" fill="#e8edea"/>
+      <use href="#cell" x="410" fill="#6aba91"/>
+      <use href="#cell" x="440" fill="#e8edea"/>
+      <use href="#cell" x="470" fill="#6aba91"/>
+      <use href="#cell" x="500" fill="#e8edea"/>
+      <use href="#cell" x="530" fill="#6aba91"/>
+      <use href="#cell" x="560" fill="#6aba91"/>
+      <use href="#cell" x="590" fill="#e8edea"/>
+      <use href="#cell" x="620" fill="#6aba91"/>
+      <use href="#cell" x="650" fill="#6aba91"/>
+      <use href="#cell" x="680" fill="#24594e"/>
+      <use href="#cell" x="710" fill="#24594e"/>
+      <use href="#cell" x="740" fill="#24594e"/>
+      <use href="#cell" x="770" fill="#24594e"/>
+    </g>
+    <g transform="translate(0 258)">
+      <text x="9" y="23">Pass 3</text>
+      <use href="#cell" x="80" fill="#24594e"/>
+      <use href="#cell" x="110" fill="#24594e"/>
+      <use href="#cell" x="140" fill="#24594e"/>
+      <use href="#cell" x="170" fill="#24594e"/>
+      <use href="#cell" x="200" fill="#e8edea"/>
+      <use href="#cell" x="230" fill="#6aba91"/>
+      <use href="#cell" x="260" fill="#e8edea"/>
+      <use href="#cell" x="290" fill="#e8edea"/>
+      <use href="#cell" x="320" fill="#6aba91"/>
+      <use href="#cell" x="350" fill="#6aba91"/>
+      <use href="#cell" x="380" fill="#6aba91"/>
+      <use href="#cell" x="410" fill="#6aba91"/>
+      <use href="#cell" x="440" fill="#e8edea"/>
+      <use href="#cell" x="470" fill="#6aba91"/>
+      <use href="#cell" x="500" fill="#6aba91"/>
+      <use href="#cell" x="530" fill="#6aba91"/>
+      <use href="#cell" x="560" fill="#e8edea"/>
+      <use href="#cell" x="590" fill="#6aba91"/>
+      <use href="#cell" x="620" fill="#e8edea"/>
+      <use href="#cell" x="650" fill="#6aba91"/>
+      <use href="#cell" x="680" fill="#24594e"/>
+      <use href="#cell" x="710" fill="#24594e"/>
+      <use href="#cell" x="740" fill="#24594e"/>
+      <use href="#cell" x="770" fill="#24594e"/>
+    </g>
+    <g transform="translate(0 306)">
+      <text x="9" y="23">Pass 4</text>
+      <use href="#cell" x="80" fill="#24594e"/>
+      <use href="#cell" x="110" fill="#24594e"/>
+      <use href="#cell" x="140" fill="#24594e"/>
+      <use href="#cell" x="170" fill="#24594e"/>
+      <use href="#cell" x="200" fill="#e8edea"/>
+      <use href="#cell" x="230" fill="#e8edea"/>
+      <use href="#cell" x="260" fill="#e8edea"/>
+      <use href="#cell" x="290" fill="#6aba91"/>
+      <use href="#cell" x="320" fill="#e8edea"/>
+      <use href="#cell" x="350" fill="#e8edea"/>
+      <use href="#cell" x="380" fill="#6aba91"/>
+      <use href="#cell" x="410" fill="#e8edea"/>
+      <use href="#cell" x="440" fill="#6aba91"/>
+      <use href="#cell" x="470" fill="#6aba91"/>
+      <use href="#cell" x="500" fill="#6aba91"/>
+      <use href="#cell" x="530" fill="#6aba91"/>
+      <use href="#cell" x="560" fill="#6aba91"/>
+      <use href="#cell" x="590" fill="#6aba91"/>
+      <use href="#cell" x="620" fill="#6aba91"/>
+      <use href="#cell" x="650" fill="#6aba91"/>
+      <use href="#cell" x="680" fill="#24594e"/>
+      <use href="#cell" x="710" fill="#24594e"/>
+      <use href="#cell" x="740" fill="#24594e"/>
+      <use href="#cell" x="770" fill="#24594e"/>
+    </g>
+  </g>
+</svg>

@@ -35,21 +35,17 @@
       <a class="back-to-projects" href="../#architecture"><span aria-hidden="true">←</span> Back to Projects</a>
       <div class="project-title-line">
         <h1>Random Dropout in Looped LMs</h1>
-        <span class="project-meta"><span class="type-tag">Architecture</span><span class="status-tag ongoing">Ongoing</span></span>
+        <span class="project-meta"><span class="type-tag">Architecture</span><span class="status-tag ongoing">Ongoing</span><a class="resource paper" target="_blank" rel="noopener noreferrer" href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html"><svg aria-hidden="true"><use href="./icons.svg#paper"></use></svg>Blog</a></span>
       </div>
     </header>
-    <section class="collaboration-needs" aria-labelledby="needs-heading">
-      <h2 id="needs-heading">Collaboration needs</h2>
-      <p>We need at least four H100 GPUs to compare early dropout with dropout throughout training at matched compute.</p>
-    </section>
     <div class="project-layout">
       <article class="project-story">
         <table class="highlights"><caption>Project highlights</caption>
           <tbody>
-            <tr><th scope="row">Architecture</th><td>The same transformer stack runs four times per token.</td></tr>
-            <tr><th scope="row">Training schedule</th><td>Drop half the middle layers during the first 40% of training.</td></tr>
-            <tr><th scope="row">Evaluation</th><td>All layers run at evaluation time.</td></tr>
-            <tr><th scope="row">Result</th><td>At matched compute, early dropout lowered validation loss from 0.7760 to 0.7689 bits per byte in one run.</td></tr>
+            <tr><th scope="row">Question</th><td>Our 780M-parameter Transformer makes four passes through the same 24 layers. Does each layer need to run on every pass?</td></tr>
+            <tr><th scope="row">Layer selection</th><td>We learned a separate ranking for each pass. At inference we kept 18 layers per pass and scaled the middle layers’ updates by 1.6. Every layer still ran at least once.</td></tr>
+            <tr><th scope="row">Validation loss</th><td>Both runs had lower loss with 72 layer calls per token than with all 96. In the first run, loss fell from 0.753629 to 0.752145 bits per byte (BPB).</td></tr>
+            <tr><th scope="row">Inference cost</th><td>In the first run, estimated forward FLOPs per token fell by 24.1%. Median decoding speed rose from 25.4 to 34.1 tokens/s in a short test on one H100 NVL.</td></tr>
           </tbody>
         </table>
         <section class="research-thread" aria-labelledby="timeline">
@@ -57,39 +53,30 @@
           <ol>
             <li>
               <details open>
-                <summary><span class="step-title">Skip some layers early</span></summary>
+                <summary><span class="step-title">Layer 7 ran once and layer 14 ran four times</span></summary>
                 <div class="step-body">
-                  <p>The same stack of 24 layers runs four times. During the first 943 training updates, the model skips half of the middle layers on each pass. It uses every layer for the rest of training and for every evaluation.</p>
-                  <div class="evidence">
-                    <table>
-                      <caption>Layers used on each pass · <a href="../experiments.json">Authors’ run records</a></caption>
-                      <thead><tr><th scope="col">Phase</th><th scope="col">First and last four</th><th scope="col">Middle sixteen</th></tr></thead>
-                      <tbody>
-                        <tr><th scope="row">First 943 updates</th><td>All eight</td><td>Two of every four</td></tr>
-                        <tr><th scope="row">Final 1,415 updates</th><td>All eight</td><td>All sixteen</td></tr>
-                        <tr><th scope="row">Evaluation</th><td>All eight</td><td>All sixteen</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </details>
-            </li>
-            <li>
-              <details>
-                <summary><span class="step-title">Compare at the same compute</span></summary>
-                <div class="step-body">
-                  <p>Skipping layers made early updates cheaper. The model trained on about 15% more text within the same estimated compute budget and predicted held-out text better. This single run combines both changes.</p>
+                  <p>Each pass used the first four layers, the ten highest-ranked middle layers for that pass and the last four. That cut the total from 96 to 72 layer calls per token. Both runs picked layer 7 only on the first pass and layer 14 on all four. They agreed on 39 of the 40 middle-layer choices.</p>
                   <figure class="timeline-figure">
-                    <img src="../assets/looping-comparison.png" loading="lazy" alt="Training progress and final loss for full training, random selection and learned selection.">
-                    <figcaption><a href="../looping.html">Authors’ training comparison</a></figcaption>
+                    <img src="../assets/projects/looping-passes.svg" alt="Seed 42. Each row skips six layers, but every column is active on at least one of the four passes.">
+                    <figcaption>Seed 42, 18 layers per pass · <a href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html#paths">Compare both runs in Figure 4</a></figcaption>
                   </figure>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Random selection had a small lead at full depth</span></summary>
+                <div class="step-body">
+                  <p>We trained three models on ClimbMix with the same estimated compute budget. Full Looping ran all 24 layers. Random and Learned sampled eight of the 16 middle layers per pass and doubled their updates. Random sampled uniformly. Learned adjusted a separate score for each middle layer on each pass.</p>
+                  <p>At evaluation we ran all 24 layers at their usual scale. Random had the lowest loss. Both models that skipped layers during training saw about 49% more text, which could explain part of their advantage over Full Looping.</p>
                   <div class="evidence">
                     <table>
-                      <caption>Lower loss means better predictions · <a href="../experiments.json">Authors’ run records</a></caption>
-                      <thead><tr><th scope="col">Training method</th><th scope="col">Updates</th><th scope="col">Loss (bits/byte)</th></tr></thead>
+                      <caption>Seed 42, 96 calls per token · <a href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html#full-depth">Table 1</a></caption>
+                      <thead><tr><th scope="col">Training</th><th scope="col">Tokens</th><th scope="col">BPB ↓</th></tr></thead>
                       <tbody>
-                        <tr><th scope="row">Use all layers</th><td>2,049</td><td>0.7760</td></tr>
-                        <tr><th scope="row">Skip random pairs early</th><td>2,358</td><td>0.7689</td></tr>
+                        <tr><th scope="row">Full Looping</th><td>2.15B</td><td>0.761624</td></tr>
+                        <tr><th scope="row">Random</th><td>3.20B</td><td>0.753070</td></tr>
+                        <tr><th scope="row">Learned</th><td>3.19B</td><td>0.753629</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -98,16 +85,38 @@
             </li>
             <li>
               <details>
-                <summary><span class="step-title">Learn which pairs to keep</span></summary>
+                <summary><span class="step-title">Both runs improved at 18 layers per pass</span></summary>
                 <div class="step-body">
-                  <p>The authors repeated the same schedule and let the model learn which two layers to keep in each group of four. Random pairs had slightly lower loss in this comparison.</p>
+                  <p>We chose 18 layers per pass in an initial sweep, then checked both Learned models on 1,048,576 fresh prediction targets. Each model beat its own full-depth result at 18 layers. The lowest loss came at 20 layers for seed 42 and 18 for seed 43.</p>
                   <div class="evidence">
                     <table>
-                      <caption>Same number of updates and active layers · <a href="../experiments.json">Authors’ run records</a></caption>
-                      <thead><tr><th scope="col">Pair selection</th><th scope="col">Loss (bits/byte)</th></tr></thead>
+                      <caption>Validation BPB, lower is better · <a href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html#depth">Figure 3</a></caption>
+                      <thead><tr><th scope="col">Layers per pass</th><th scope="col">Seed 42</th><th scope="col">Seed 43</th></tr></thead>
                       <tbody>
-                        <tr><th scope="row">Random</th><td>0.7689</td></tr>
-                        <tr><th scope="row">Learned</th><td>0.7697</td></tr>
+                        <tr><th scope="row">16</th><td>0.753411</td><td>0.753481</td></tr>
+                        <tr><th scope="row">18</th><td>0.752145</td><td>0.751618</td></tr>
+                        <tr><th scope="row">20</th><td>0.752007</td><td>0.751847</td></tr>
+                        <tr><th scope="row">24</th><td>0.753629</td><td>0.753961</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>We multiplied each selected middle layer’s update by 16 divided by the number of middle layers kept. With ten kept, the multiplier was 1.6. Without it, the same 18 layers scored 0.769604 BPB on seed 42. Four random selections with the same multiplier and full-attention counts averaged 0.760140 BPB. <a href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html#inference">See Table 2</a>.</p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="step-title">Moving the same layers to different passes raised loss</span></summary>
+                <div class="step-body">
+                  <p>Repeating one fixed set of 18 layers gave higher loss than choosing separately for each pass. Could that be because the fixed set left six layers unused? We rearranged the first run’s choices twice, preserving how often each layer ran and the number of full-attention calls on each pass. Both rearrangements raised loss.</p>
+                  <div class="evidence">
+                    <table>
+                      <caption>Seed 42, 72 calls per token · <a href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html#timing">Figure 5</a></caption>
+                      <thead><tr><th scope="col">Layer schedule</th><th scope="col">BPB ↓</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Original</th><td>0.752145</td></tr>
+                        <tr><th scope="row">Rearrangement 1</th><td>0.761100</td></tr>
+                        <tr><th scope="row">Rearrangement 2</th><td>0.759126</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -116,17 +125,18 @@
             </li>
             <li>
               <details>
-                <summary><span class="step-title">Try choosing layers per token</span></summary>
+                <summary><span class="step-title">Decoding sped up, but accuracy varied by task</span></summary>
                 <div class="step-body">
-                  <p>A different model picked 12 of the 24 layers separately for each token. It still computed every layer before filtering the outputs. Neither version improved on the full model.</p>
+                  <p>We timed the same checkpoint on one H100 NVL. For each of five 512-token prompts, we generated 32 tokens with greedy decoding, a KV cache and batch size one. At 18 layers per pass, the model got nine more HellaSwag questions right, two fewer on PIQA and seven fewer on ARC-Easy.</p>
                   <div class="evidence">
                     <table>
-                      <caption>Loss on held-out text · <a href="../experiments.json">Authors’ run records</a></caption>
-                      <thead><tr><th scope="col">Layer rule</th><th scope="col">Loss (bits/byte)</th></tr></thead>
+                      <caption>Median speed after prefill and correct answers · <a href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html#speed">Table 4</a></caption>
+                      <thead><tr><th scope="col">Measure</th><th scope="col">24 layers</th><th scope="col">18 layers</th></tr></thead>
                       <tbody>
-                        <tr><th scope="row">All 24 layers</th><td>0.7760</td></tr>
-                        <tr><th scope="row">Pick 12 per token</th><td>0.7812</td></tr>
-                        <tr><th scope="row">Also encourage equal use</th><td>0.7822</td></tr>
+                        <tr><th scope="row">Tokens/s</th><td>25.4</td><td>34.1</td></tr>
+                        <tr><th scope="row">HellaSwag</th><td>472 / 1,024</td><td>481 / 1,024</td></tr>
+                        <tr><th scope="row">PIQA</th><td>733 / 1,024</td><td>731 / 1,024</td></tr>
+                        <tr><th scope="row">ARC-Easy</th><td>356 / 570</td><td>349 / 570</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -134,6 +144,7 @@
               </details>
             </li>
           </ol>
+          <p><a href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html">Which Layers Should a Looped Transformer Repeat?</a> · <a href="https://upcccccc.github.io/blog/looping/results.csv">Results (CSV)</a></p>
           <!-- team-discussion -->
           <aside class="team-note">
             <h3><svg aria-hidden="true"><use href="./icons.svg#lock"/></svg>Continue with the team</h3>
@@ -151,7 +162,7 @@
 <li>Xinming Li<a aria-label="Xinming Li on X" class="profile" href="https://x.com/Xinming01122"><svg aria-hidden="true"><use href="./icons.svg#x"></use></svg></a></li>
 </ul>
           <div class="paper-links">
-          <button class="resource paper" disabled="" title="Paper link unavailable" type="button"><svg aria-hidden="true"><use href="./icons.svg#paper"></use></svg>Paper Unavailable</button>
+          <a class="resource paper" target="_blank" rel="noopener noreferrer" href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html"><svg aria-hidden="true"><use href="./icons.svg#paper"></use></svg>Blog</a>
 <a class="resource code" target="_blank" rel="noopener noreferrer" href="https://github.com/RiddleHe/nanochat/tree/reasearch-looping"><svg aria-hidden="true"><use href="./icons.svg#code"></use></svg>Code</a>
           </div>
         </footer>
